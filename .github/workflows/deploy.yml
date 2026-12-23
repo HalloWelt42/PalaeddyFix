@@ -3,6 +3,9 @@ name: Deploy zu GitHub Pages
 on:
   push:
     branches: [main]
+  # täglich, damit die Zahl der Sterne stimmt
+  schedule:
+    - cron: "37 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,6 +28,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Fußzeile, Teilen, Installation als App und Betrieb ohne Netz
+      - uses: HalloWelt42/appkern/oberflaeche/oeffentlich@oeffentlich-1
+        with:
+          ordner: dist
+          dienst: true
+          name: PaläddyFix
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

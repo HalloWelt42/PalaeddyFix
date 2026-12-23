@@ -74,6 +74,8 @@
     <span>Auswahl: <b>{selectedName}</b></span>
     <span class="sep">·</span>
     <span><b>{gallery.items.length}</b> Bilder</span>
+    <!-- GitHub, Sterne, Kaffeekasse und Installieren: Baustein des Appkerns, der Ablauf für GitHub Pages legt ihn dazu -->
+    <seiten-fuss></seiten-fuss>
   </div>
 </footer>
 
@@ -115,6 +117,12 @@
     justify-content: center;
     overflow: hidden;
   }
+  seiten-fuss {
+    --seite-taste: var(--h-footer);
+    font-size: 12px;
+    letter-spacing: 0;
+    color: var(--text);
+  }
   .sep {
     color: var(--text-mute);
   }
@@ -154,6 +162,20 @@
   }
   .pct {
     color: var(--text-dim);
+  }
+  /* Telefon: nur die Fußzeile der Seite, die Messwerte brauchen mehr Platz */
+  @media (max-width: 640px) {
+    .footer {
+      width: 100vw;
+      box-sizing: border-box;
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+    .group.left,
+    .group.mid,
+    .group.right > :not(seiten-fuss) {
+      display: none;
+    }
   }
   @keyframes pulse {
     0%, 100% { opacity: 1; }

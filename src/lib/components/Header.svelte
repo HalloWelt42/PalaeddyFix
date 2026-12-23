@@ -67,15 +67,8 @@
       {/each}
     </div>
     <span class="sep"></span>
-    <a
-      class="gh-link"
-      href="https://github.com/HalloWelt42/PalaeddyFix"
-      target="_blank"
-      rel="noopener noreferrer"
-      title="Quellcode auf GitHub"
-    >
-      <i class="fa-brands fa-github" aria-hidden="true"></i>
-    </a>
+    <!-- Baustein des Appkerns, der Ablauf für GitHub Pages legt ihn dazu -->
+    <seiten-teilen></seiten-teilen>
   </div>
 </header>
 
@@ -179,21 +172,35 @@
     color: var(--bg);
   }
 
-  .gh-link {
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
+  seiten-teilen {
+    --seite-taste: 30px;
+    font-size: 14px;
     color: var(--text-dim);
-    text-decoration: none;
+  }
+  seiten-teilen::part(taste) {
     border-radius: 3px;
   }
-  .gh-link :global(i) {
-    font-size: 16px;
-  }
-  .gh-link:hover {
+  seiten-teilen::part(taste):hover {
     color: var(--text);
     background: var(--surface-2);
+  }
+
+  /* Telefon: der Kopf bleibt im Fenster, auch wenn der Arbeitsbereich darunter breiter ist */
+  @media (max-width: 640px) {
+    .header {
+      width: 100vw;
+      box-sizing: border-box;
+      padding: 0 8px;
+    }
+    .logo {
+      gap: 6px;
+    }
+    .logo-name {
+      font-size: 22px;
+    }
+    .love-btn {
+      margin-left: 0;
+    }
   }
 
   @keyframes heartbeat {
