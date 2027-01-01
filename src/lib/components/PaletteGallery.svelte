@@ -449,7 +449,7 @@
     align-items: center;
     gap: 8px;
     color: var(--text-dim);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     text-transform: uppercase;
     letter-spacing: 1px;
   }
@@ -463,7 +463,7 @@
   }
   .title .sub {
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-mute);
     text-transform: none;
     letter-spacing: 0;
@@ -483,7 +483,7 @@
     color: var(--text-dim);
     padding: 6px 14px;
     font-family: var(--font-button);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     font-weight: 600;
     letter-spacing: 0.3px;
     cursor: pointer;
@@ -503,7 +503,7 @@
   }
   .tab .count {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     opacity: 0.75;
   }
 
@@ -514,7 +514,7 @@
   }
   .intro {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     font-weight: 500;
     color: var(--text-dim);
     margin: 0 0 14px;
@@ -530,7 +530,7 @@
     align-items: center;
     gap: 8px;
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-weight: 700;
     color: var(--text-dim);
     text-transform: uppercase;
@@ -542,7 +542,7 @@
   }
   .group-count {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-mute);
     font-weight: 500;
     letter-spacing: 0;
@@ -576,7 +576,7 @@
     color: var(--text);
     padding: 5px 10px 5px 26px;
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     border-radius: var(--radius-btn);
     outline: none;
     width: 220px;
@@ -591,7 +591,7 @@
   }
   .sort-label {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-mute);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -603,7 +603,7 @@
     color: var(--text-dim);
     padding: 4px 10px;
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-weight: 600;
     border-radius: var(--radius-btn);
     cursor: pointer;
@@ -631,7 +631,7 @@
     color: var(--text-dim);
     padding: 4px 10px;
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-weight: 600;
     border-radius: var(--radius-btn);
     cursor: pointer;
@@ -642,7 +642,7 @@
   }
   .compare-meta {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-mute);
     margin-left: auto;
   }
@@ -671,7 +671,7 @@
     align-items: center;
   }
   .card.collapsed h3 {
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
   }
   .card {
     background: var(--surface);
@@ -723,7 +723,7 @@
   }
   .card h3 {
     font-family: var(--font-button);
-    font-size: 14px;
+    font-size: calc(14px * var(--schrift));
     font-weight: 600;
     color: var(--text);
   }
@@ -757,7 +757,7 @@
   }
   .src {
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: calc(9px * var(--schrift));
     color: var(--text-mute);
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -795,7 +795,7 @@
   }
   .card .author {
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: calc(9px * var(--schrift));
     color: var(--text-mute);
     letter-spacing: 0.5px;
   }
@@ -829,7 +829,7 @@
     display: grid;
     place-items: center;
     color: #fff;
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-weight: 700;
     text-shadow: 0 0 3px #000;
   }
@@ -838,7 +838,7 @@
     align-items: center;
     gap: 10px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
   }
   .card .n {
@@ -847,7 +847,7 @@
   }
   .card .desc {
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-mute);
     text-transform: none;
     letter-spacing: 0;
@@ -868,14 +868,14 @@
   }
   .empty h3 {
     font-family: var(--font-button);
-    font-size: 18px;
+    font-size: calc(18px * var(--schrift));
     font-weight: 600;
     color: var(--text);
     letter-spacing: 0.3px;
   }
   .empty p {
     font-family: var(--font-button);
-    font-size: 14px;
+    font-size: calc(14px * var(--schrift));
     line-height: 1.55;
     color: var(--text-dim);
   }

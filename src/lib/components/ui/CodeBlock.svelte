@@ -134,7 +134,7 @@
     border-radius: 3px;
     overflow: hidden;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     line-height: 1.55;
   }
   .caption {
@@ -142,7 +142,7 @@
     border-bottom: 1px solid var(--border);
     color: var(--text-dim);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     text-transform: uppercase;
     letter-spacing: 1px;
   }

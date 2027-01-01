@@ -59,7 +59,7 @@
     flex-shrink: 0;
   }
   .title {
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     text-transform: uppercase;
     letter-spacing: 1px;
     font-weight: 600;
@@ -104,6 +104,13 @@
     .panel {
       border-left: 0;
       border-top: 1px solid var(--border);
+    }
+  }
+
+  /* Den Namen trägt die Leiste, dort schließt derselbe Knopf auch */
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .head {
+      display: none;
     }
   }
 </style>

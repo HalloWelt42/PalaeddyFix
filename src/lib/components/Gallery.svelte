@@ -146,7 +146,7 @@
     padding: 6px 8px;
     background: linear-gradient(transparent, rgba(0, 0, 0, 0.8) 60%);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: #fff;
     display: flex;
     justify-content: space-between;

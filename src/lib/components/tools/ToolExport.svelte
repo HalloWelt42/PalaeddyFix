@@ -176,11 +176,11 @@
     padding: 40px 14px;
   }
   .empty p {
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     color: var(--text-dim);
   }
   .empty .sub {
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     max-width: 220px;
     color: var(--text-mute);
   }
@@ -194,7 +194,7 @@
   }
   .k {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-dim);
   }
   select {
@@ -203,7 +203,7 @@
     color: var(--text);
     padding: 6px 8px;
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     border-radius: 3px;
     outline: none;
     width: 100%;
@@ -223,13 +223,13 @@
   }
   .file {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text);
     letter-spacing: 0.5px;
   }
   .cat {
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: calc(9px * var(--schrift));
     color: var(--text-dim);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -248,7 +248,7 @@
     border: 1px solid var(--border-strong);
     color: var(--text);
     padding: 8px 12px;
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     border-radius: var(--radius-btn);
     cursor: pointer;
     display: inline-flex;
@@ -276,7 +276,7 @@
     color: var(--text);
     padding: 6px 12px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     display: flex;
     align-items: center;
     gap: 6px;
@@ -287,13 +287,13 @@
   @media (max-width: 900px) and (orientation: portrait) {
     .flash {
       right: 8px;
-      bottom: calc(var(--h-footer) + var(--w-rail) + 8px);
+      bottom: calc(env(safe-area-inset-bottom) + var(--w-rail) + 8px);
     }
   }
   @media (max-width: 960px) and (orientation: landscape) {
     .flash {
-      right: calc(var(--w-rail) + 8px);
-      bottom: calc(var(--h-footer) + 8px);
+      right: calc(env(safe-area-inset-right) + var(--w-rail) + 8px);
+      bottom: calc(env(safe-area-inset-bottom) + 8px);
     }
   }
 </style>

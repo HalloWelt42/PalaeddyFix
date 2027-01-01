@@ -60,6 +60,7 @@ export type CopyFormat = "hex" | "rgb" | "hsl" | "oklch" | "named";
 
 export type Settings = {
   theme: ThemeMode;
+  fontScale: number;
   alpha: AlphaMode;
   downscaleTo: number;
   defaultColorCount: number;
@@ -70,8 +71,11 @@ export type Settings = {
   dropGrid: boolean;
 };
 
+export const FONT_SCALE = { min: 0.9, max: 1.4, step: 0.1 } as const;
+
 export const DEFAULT_SETTINGS: Settings = {
   theme: "system",
+  fontScale: 1,
   alpha: "ignore",
   downscaleTo: 1024,
   defaultColorCount: 16,

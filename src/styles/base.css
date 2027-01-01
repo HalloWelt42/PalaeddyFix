@@ -80,7 +80,7 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 14px;
+  font-size: calc(14px * var(--schrift));
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
@@ -124,7 +124,7 @@ samp {
 @media (pointer: coarse) {
   :root body input:not([type="range"]):not([type="checkbox"]),
   :root body select:not([multiple]):not([size]) {
-    font-size: 16px;
+    font-size: max(16px, calc(14px * var(--schrift)));
   }
 }
 
@@ -135,5 +135,22 @@ samp {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* Am Telefon sind Tasten und Felder groß genug für den Finger */
+@media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+  #app .app :is(.btn, .btn-icon, .save, .alpha-toggle, .close, .tab, .ctrl-btn, .copy-btn, .wiki-btn, .compare-btn, .collapse-btn, .pin-btn, .topic-btn, .seg button, select) {
+    min-height: 40px;
+  }
+  #app .app :is(.btn-icon, .alpha-toggle, .close, .ctrl-btn, .copy-btn, .collapse-btn, .pin-btn) {
+    min-width: 40px;
+  }
+  #app .app input[type="range"] {
+    height: 40px;
+  }
+  #app .app input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
   }
 }

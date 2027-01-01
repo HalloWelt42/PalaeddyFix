@@ -238,7 +238,7 @@
   <div class="empty">
     <Icon name="droplet" size={32} />
     <p>Kein Bild ausgewählt.</p>
-    <p class="sub">Lege ein Bild ab, um Farben zu analysieren.</p>
+    <p class="sub">Öffne ein Bild, um Farben zu analysieren.</p>
   </div>
 {:else}
   <div class="tabs">
@@ -374,7 +374,7 @@
                 }}
               >
                 <span class="swatch"></span>
-                <span class="vals">
+                <span class={["vals", { same: fmt(rgb, undefined) === hex }]}>
                   <span class="hex">{hex}</span>
                   <span class="fmt">{fmt(rgb, undefined)}</span>
                 </span>
@@ -541,7 +541,7 @@
                 ondragstart={(e) => onColorDragStart(c, e)}
               >
                 <span class="swatch"></span>
-                <span class="vals">
+                <span class={["vals", { same: fmt(c.rgb, c.alpha) === c.hex }]}>
                   <span class="hex">{c.hex}</span>
                   <span class="fmt">{fmt(c.rgb, c.alpha)}</span>
                 </span>
@@ -633,7 +633,7 @@
                 ondragstart={(e) => onColorDragStart(c, e)}
               >
                 <span class="swatch"></span>
-                <span class="vals">
+                <span class={["vals", { same: fmt(c.rgb, c.alpha) === c.hex }]}>
                   <span class="hex">{c.hex}</span>
                   <span class="fmt">{fmt(c.rgb, c.alpha)}</span>
                 </span>
@@ -718,7 +718,7 @@
                 ondragstart={(e) => onColorDragStart(c, e)}
               >
                 <span class="swatch"></span>
-                <span class="vals">
+                <span class={["vals", { same: fmt(c.rgb, c.alpha) === c.hex }]}>
                   <span class="hex">{c.hex}</span>
                   <span class="fmt">{fmt(c.rgb, c.alpha)}</span>
                 </span>
@@ -774,11 +774,11 @@
     padding: 40px 14px;
   }
   .empty p {
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     color: var(--text-dim);
   }
   .empty .sub {
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     max-width: 220px;
     color: var(--text-mute);
   }
@@ -797,7 +797,7 @@
     border-bottom: 2px solid transparent;
     padding: 10px 12px;
     font-family: var(--font-button);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     font-weight: 600;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -868,7 +868,7 @@
   }
   .sort-label {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -882,12 +882,12 @@
   }
   .control-row .k {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-dim);
   }
   .control-row .n {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text);
     text-align: right;
   }
@@ -904,7 +904,7 @@
     padding: 8px 12px;
     border-radius: var(--radius-btn);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-dim);
   }
   .status-bar.on {
@@ -951,7 +951,7 @@
     border: 1px solid var(--border-strong);
     color: var(--text-dim);
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     font-weight: 700;
     cursor: pointer;
     border-radius: var(--radius-btn);
@@ -974,7 +974,7 @@
     border: 1px solid var(--border-strong);
     color: var(--text-dim);
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-weight: 600;
     padding: 5px 10px;
     border-radius: 3px;
@@ -987,7 +987,7 @@
   }
   .count {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -995,7 +995,7 @@
 
   .hint {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     color: var(--text-dim);
     padding: 10px 12px;
     background: var(--info-soft);
@@ -1009,13 +1009,13 @@
     border: 1px solid var(--err);
     color: var(--err);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
   }
 
   .method-hint {
     margin-top: 4px;
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-mute);
     font-weight: 500;
   }
@@ -1064,13 +1064,13 @@
   }
   .vals .hex {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text);
     font-weight: 600;
   }
   .vals .fmt {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1079,14 +1079,14 @@
   .pct,
   .rank {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text);
     font-weight: 600;
     text-align: right;
   }
   .rank {
     color: var(--text-dim);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
   }
 
   .flash {
@@ -1098,7 +1098,7 @@
     color: var(--text);
     padding: 6px 12px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     display: flex;
     align-items: center;
     gap: 6px;
@@ -1109,13 +1109,13 @@
   @media (max-width: 900px) and (orientation: portrait) {
     .flash {
       right: 8px;
-      bottom: calc(var(--h-footer) + var(--w-rail) + 8px);
+      bottom: calc(env(safe-area-inset-bottom) + var(--w-rail) + 8px);
     }
   }
   @media (max-width: 960px) and (orientation: landscape) {
     .flash {
-      right: calc(var(--w-rail) + 8px);
-      bottom: calc(var(--h-footer) + 8px);
+      right: calc(env(safe-area-inset-right) + var(--w-rail) + 8px);
+      bottom: calc(env(safe-area-inset-bottom) + 8px);
     }
   }
   @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
@@ -1125,7 +1125,7 @@
     }
     .tab {
       padding: 8px 2px;
-      font-size: 11px;
+      font-size: calc(11px * var(--schrift));
       letter-spacing: 0;
     }
     .tab-panel {
@@ -1138,6 +1138,69 @@
     .colors {
       max-height: none;
       min-height: 0;
+    }
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .tab {
+      /* alle fünf Reiter bleiben auch bei großer Schrift sichtbar */
+      font-size: min(calc(12px * var(--schrift)), 13.4px, 3.45vw);
+      text-transform: none;
+      white-space: nowrap;
+    }
+    .tabs {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+    /* nur der Fortschritt, immer gleich hoch */
+    .status-bar {
+      display: none;
+    }
+    .status-bar:has(.status-progress) {
+      display: block;
+      height: 3px;
+      padding: 0;
+      border: 0;
+    }
+    .status-bar .status-progress {
+      background: var(--accent);
+    }
+    .status-label {
+      display: none;
+    }
+    /* Zahl und Tasten in der ersten Zeile, Schreibweise in der zweiten */
+    .between:has(.alpha-toggle) {
+      display: grid;
+      grid-template-columns: 1fr auto;
+    }
+    .between:has(.alpha-toggle) .actions {
+      display: contents;
+    }
+    .between:has(.alpha-toggle) .save {
+      grid-area: 1 / 2;
+    }
+    .between:has(.alpha-toggle) :global(.seg) {
+      grid-area: 2 / 1 / 3 / 3;
+      justify-self: start;
+      max-width: calc(100% - 48px);
+    }
+    .between .alpha-toggle {
+      grid-area: 2 / 1 / 3 / 3;
+      justify-self: end;
+    }
+    .color-btn {
+      min-height: 46px;
+    }
+    .vals .hex,
+    .pct {
+      font-size: calc(13px * var(--schrift));
+    }
+    .vals .fmt {
+      font-size: calc(12px * var(--schrift));
+    }
+    .vals.same .fmt {
+      display: none;
     }
   }
 </style>

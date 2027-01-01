@@ -206,7 +206,7 @@
     gap: 10px;
   }
   .heart-big {
-    font-size: 18px;
+    font-size: calc(18px * var(--schrift));
     color: #ef4444;
     filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.5));
     animation: heartbeat 1.5s ease-in-out infinite;
@@ -216,7 +216,7 @@
   }
   .head h2 {
     font-family: var(--font-button);
-    font-size: 14px;
+    font-size: calc(14px * var(--schrift));
     font-weight: 600;
     color: var(--text);
     letter-spacing: 0.3px;
@@ -256,7 +256,7 @@
   }
   .intro-title {
     font-family: var(--font-button);
-    font-size: 16px;
+    font-size: calc(16px * var(--schrift));
     font-weight: 700;
     letter-spacing: 0.5px;
     color: var(--text);
@@ -264,7 +264,7 @@
   }
   .intro-text {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     line-height: 1.7;
     color: var(--text-dim);
     margin: 0;
@@ -280,7 +280,7 @@
     border-radius: 999px;
     color: #fff;
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-weight: 700;
     letter-spacing: 1px;
     text-decoration: none;
@@ -294,7 +294,7 @@
     transform: translateY(-1px);
   }
   .kofi-btn i {
-    font-size: 16px;
+    font-size: calc(16px * var(--schrift));
   }
 
   .divider {
@@ -311,7 +311,7 @@
   }
   .divider-label {
     font-family: var(--font-button);
-    font-size: 9px;
+    font-size: calc(9px * var(--schrift));
     font-weight: 700;
     letter-spacing: 1.5px;
     color: var(--text-mute);
@@ -352,12 +352,12 @@
     border: 1px solid var(--border);
     display: grid;
     place-items: center;
-    font-size: 26px;
+    font-size: calc(26px * var(--schrift));
     color: var(--crypto-color);
   }
   .crypto-name {
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-weight: 700;
     letter-spacing: 1px;
     color: var(--text-dim);
@@ -412,14 +412,14 @@
   }
   .crypto-label {
     font-family: var(--font-button);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     font-weight: 700;
     letter-spacing: 0.5px;
     color: var(--text);
   }
   .crypto-address {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
     background: var(--bg);
     padding: 8px 10px;
@@ -439,7 +439,7 @@
     border-radius: 999px;
     color: var(--text-dim);
     font-family: var(--font-button);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     font-weight: 700;
     letter-spacing: 1px;
     cursor: pointer;
@@ -462,7 +462,7 @@
   @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
     .modal {
       max-width: calc(100vw - 16px);
-      max-height: calc(100dvh - 16px);
+      max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     }
     .body {
       padding: 16px 12px;

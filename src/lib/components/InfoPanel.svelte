@@ -283,14 +283,14 @@
   }
   .t .k {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     font-weight: 600;
     color: var(--info);
     letter-spacing: 0.3px;
   }
   .t .s {
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-weight: 500;
     color: var(--text-dim);
   }
@@ -345,14 +345,14 @@
     padding: 20px 24px;
     overflow: auto;
     font-family: var(--font-button);
-    font-size: 17px;
+    font-size: calc(17px * var(--schrift));
     font-weight: 500;
     line-height: 1.6;
     color: var(--text);
   }
   .content :global(p) {
     font-family: var(--font-button);
-    font-size: 17px;
+    font-size: calc(17px * var(--schrift));
     font-weight: 500;
     color: var(--text);
     margin: 0 0 14px;
@@ -364,7 +364,7 @@
   .content :global(h2),
   .content :global(h3) {
     font-family: var(--font-button);
-    font-size: 14px;
+    font-size: calc(14px * var(--schrift));
     font-weight: 700;
     color: var(--info);
     text-transform: uppercase;
@@ -388,7 +388,7 @@
   }
   .content :global(li) {
     font-family: var(--font-button);
-    font-size: 16px;
+    font-size: calc(16px * var(--schrift));
     font-weight: 500;
     color: var(--text);
   }
@@ -406,7 +406,7 @@
   }
   .content :global(code) {
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: calc(14px * var(--schrift));
     background: var(--surface-2);
     padding: 1px 6px;
     border: 1px solid var(--border);
@@ -419,7 +419,7 @@
     margin: 0 0 14px;
     overflow: auto;
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     line-height: 1.5;
     color: var(--text);
   }
@@ -450,7 +450,7 @@
     color: var(--text);
     text-decoration: none;
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     font-weight: 600;
     transition: border-color 0.12s, color 0.12s, background 0.12s;
   }
@@ -460,11 +460,11 @@
     background: var(--info-soft);
   }
   .wiki-mark {
-    font-size: 18px;
+    font-size: calc(18px * var(--schrift));
     line-height: 1;
   }
   .wiki-ext {
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     opacity: 0.7;
   }
 

@@ -283,7 +283,7 @@
 <div class="viewer">
   <div class="head">
     <button class="btn" type="button" onclick={back} title="Zurück zur Galerie">
-      <Icon name="grid" size={12} /> Galerie
+      <Icon name="images" size={12} /> Galerie
     </button>
     <div class="meta-head">
       {#if item}
@@ -300,16 +300,16 @@
       title={selection.rectTool ? "Rechteck-Auswahl deaktivieren" : "Rechteck-Auswahl aktivieren"}
       onclick={() => selection.toggleRectTool()}
     >
-      <Icon name="grid" size={12} /> Bereich
+      <Icon name="crop" size={12} /> Bereich
     </button>
     {#if selection.region}
       <button
-        class="btn"
+        class="btn reset"
         type="button"
         title="Bereich zurücksetzen"
         onclick={() => selection.clearRegion()}
       >
-        <Icon name="x" size={12} /> Bereich löschen
+        <Icon name="x" size={12} /> <span class="what">Bereich</span> löschen
       </button>
     {/if}
   </div>
@@ -391,9 +391,9 @@
   {#if item}
     {@const m = item.meta}
     <div class="footline">
-      <div class="cell"><span class="k">Format</span><span class="v">{item.mime.replace("image/", "").toUpperCase()}</span></div>
-      <div class="cell"><span class="k">Größe</span><span class="v">{formatSize(item.size)}</span></div>
-      <div class="cell"><span class="k">Auflösung</span><span class="v">{item.width} × {item.height}</span></div>
+      <div class="cell plain"><span class="k">Format</span><span class="v">{item.mime.replace("image/", "").toUpperCase()}</span></div>
+      <div class="cell plain"><span class="k">Größe</span><span class="v">{formatSize(item.size)}</span></div>
+      <div class="cell plain"><span class="k">Auflösung</span><span class="v">{item.width} × {item.height}</span></div>
       {#if m?.bitDepth}
         <div class="cell"><span class="k">Bit/Kanal</span><span class="v">{m.bitDepth}</span></div>
       {/if}
@@ -440,7 +440,7 @@
   }
   .meta-head {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-dim);
     display: flex;
     gap: 4px;
@@ -574,20 +574,20 @@
   }
   .hex {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     color: var(--text);
     font-weight: 600;
   }
   .out {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
     word-break: break-all;
   }
   .alpha,
   .xy {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-mute);
   }
 
@@ -601,7 +601,7 @@
     color: var(--text);
     padding: 6px 12px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     display: flex;
     align-items: center;
     gap: 6px;
@@ -616,7 +616,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
   }
   .cell {
     display: flex;
@@ -627,7 +627,7 @@
     color: var(--text-mute);
     text-transform: uppercase;
     letter-spacing: 1px;
-    font-size: 9px;
+    font-size: calc(9px * var(--schrift));
   }
   .v {
     color: var(--text);
@@ -638,7 +638,7 @@
     border: 1px solid var(--border-strong);
     color: var(--text);
     padding: 5px 10px;
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     border-radius: var(--radius-btn);
     cursor: pointer;
     display: inline-flex;
@@ -708,10 +708,13 @@
     }
     .footline {
       display: flex;
-      flex-wrap: wrap;
-      gap: 2px 14px;
-      padding: 5px 8px;
-      font-size: 10px;
+      /* eine Zeile, weitere Angaben durch Schieben */
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+      gap: 14px;
+      padding: 8px 10px;
+      font-size: calc(10px * var(--schrift));
     }
     .cell {
       flex-direction: row;
@@ -720,6 +723,18 @@
     }
     .k {
       letter-spacing: 0;
+    }
+    .plain .k {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .what {
+      display: none;
+    }
+    .reset {
+      text-transform: capitalize;
     }
   }
 </style>

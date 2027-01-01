@@ -607,14 +607,14 @@
   }
   .title h2 {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     font-weight: 600;
     color: var(--text);
     letter-spacing: 0.3px;
   }
   .title .sub {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-mute);
     margin-left: 4px;
   }
@@ -633,7 +633,7 @@
     place-items: center;
     border-radius: var(--radius-btn);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-weight: 700;
     flex-shrink: 0;
   }
@@ -655,7 +655,7 @@
     border: 1px solid var(--info-line);
     color: var(--info);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     border-radius: 10px;
     letter-spacing: 0.5px;
     flex-shrink: 0;
@@ -721,7 +721,7 @@
     color: var(--text);
     padding: 6px 10px 6px 28px;
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     border-radius: var(--radius-btn);
     outline: none;
     min-width: 0;
@@ -778,18 +778,18 @@
   }
   .topic-title {
     font-family: var(--font-button);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     font-weight: 600;
   }
   .topic-sub {
     font-family: var(--font-button);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-mute);
   }
   .empty-hit {
     padding: 14px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-mute);
     text-align: center;
   }
@@ -818,7 +818,7 @@
   }
   .article-head h1 {
     font-family: var(--font-button);
-    font-size: 22px;
+    font-size: calc(22px * var(--schrift));
     font-weight: 700;
     color: var(--text);
     letter-spacing: 0.3px;
@@ -826,7 +826,7 @@
   }
   .subtitle {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     color: var(--text-dim);
     margin: 4px 0 0;
   }
@@ -837,19 +837,19 @@
     border-radius: 3px;
     color: var(--text);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
   }
 
   .prose {
     font-family: var(--font-button);
-    font-size: 14px;
+    font-size: calc(14px * var(--schrift));
     line-height: 1.65;
     color: var(--text);
     max-width: 720px;
   }
   .prose :global(h2) {
     font-family: var(--font-button);
-    font-size: 15px;
+    font-size: calc(15px * var(--schrift));
     font-weight: 700;
     color: var(--text);
     margin: 20px 0 8px;
@@ -857,7 +857,7 @@
   }
   .prose :global(h3) {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     font-weight: 700;
     color: var(--text);
     margin: 16px 0 6px;
@@ -881,7 +881,7 @@
     padding: 1px 5px;
     border-radius: 3px;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
   }
   .prose :global(a) {
     color: var(--info);
@@ -917,7 +917,7 @@
   }
   .wiki-badge {
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -928,7 +928,7 @@
   }
   .wiki-meta {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
   }
   .wiki-actions {
@@ -945,7 +945,7 @@
     border-radius: 12px;
     color: var(--text-dim);
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -983,21 +983,21 @@
   }
   .wiki-text {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     line-height: 1.6;
     color: var(--text);
     min-width: 0;
   }
   .wiki-text h3 {
     font-family: var(--font-button);
-    font-size: 15px;
+    font-size: calc(15px * var(--schrift));
     font-weight: 700;
     color: var(--text);
     margin: 0 0 4px;
   }
   .wiki-desc {
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-mute);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -1015,7 +1015,7 @@
   }
   .wiki-text :global(h2) {
     font-family: var(--font-button);
-    font-size: 15px;
+    font-size: calc(15px * var(--schrift));
     font-weight: 700;
     margin: 18px 0 8px;
     padding-bottom: 4px;
@@ -1024,7 +1024,7 @@
   }
   .wiki-text :global(h3) {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     font-weight: 700;
     margin: 14px 0 6px;
     color: var(--text);
@@ -1034,7 +1034,7 @@
   .wiki-text :global(h4),
   .wiki-text :global(h5) {
     font-family: var(--font-button);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     font-weight: 600;
     margin: 10px 0 4px;
     color: var(--text);
@@ -1117,7 +1117,7 @@
   }
   .wiki-text :global(.gallerytext) {
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-dim);
     text-align: center;
     padding: 2px;
@@ -1129,14 +1129,14 @@
     margin: 10px 0;
   }
   .wiki-text :global(figcaption) {
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-dim);
     margin-top: 4px;
     line-height: 1.4;
   }
   .wiki-text :global(table) {
     border-collapse: collapse;
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     margin: 8px 0;
     max-width: 100%;
     background: var(--surface) !important;
@@ -1176,7 +1176,7 @@
     background: var(--surface-2);
     border: 1px solid var(--border);
     padding: 8px;
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
   }
   .wiki-text :global(.infobox img) {
     max-width: 100%;
@@ -1190,18 +1190,18 @@
     max-width: 100%;
   }
   .wiki-text :global(.thumbcaption) {
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-dim);
     line-height: 1.4;
   }
   .wiki-text :global(.reference) {
-    font-size: 9px;
+    font-size: calc(9px * var(--schrift));
     vertical-align: super;
     line-height: 1;
   }
   .wiki-text :global(.reflist),
   .wiki-text :global(.references) {
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-dim);
   }
   .wiki-text :global(code) {
@@ -1210,7 +1210,7 @@
     padding: 1px 5px;
     border-radius: 3px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
   }
 
   .wiki-state {
@@ -1221,7 +1221,7 @@
     gap: 8px;
     color: var(--text-dim);
     font-family: var(--font-button);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
   }
   .wiki-state.error {
     color: var(--err);
@@ -1230,7 +1230,7 @@
     padding: 8px 20px;
     border-top: 1px solid var(--border);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-mute);
     background: var(--surface-2);
   }
@@ -1262,17 +1262,17 @@
   }
   .blank h3 {
     font-family: var(--font-button);
-    font-size: 16px;
+    font-size: calc(16px * var(--schrift));
     font-weight: 700;
     color: var(--text);
   }
   .blank p {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     line-height: 1.55;
   }
   .blank .sub {
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     color: var(--text-mute);
   }
 
@@ -1305,6 +1305,15 @@
     }
     .wiki-head {
       flex-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .lexicon {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .head > button {
+      flex: none;
     }
   }
 </style>

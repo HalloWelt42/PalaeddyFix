@@ -135,21 +135,21 @@
   }
   h1 {
     font-family: var(--font-display, var(--font-button));
-    font-size: 32px;
+    font-size: calc(32px * var(--schrift));
     font-weight: 700;
     color: var(--text);
     letter-spacing: 0.5px;
   }
   .tagline {
     font-family: var(--font-button);
-    font-size: 15px;
+    font-size: calc(15px * var(--schrift));
     color: var(--text);
     max-width: 560px;
     line-height: 1.5;
   }
   .lead {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     color: var(--text-dim);
     max-width: 560px;
     line-height: 1.6;
@@ -195,7 +195,7 @@
   }
   .feat h3 {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     font-weight: 600;
     color: var(--text);
     margin: 0 0 4px;
@@ -203,7 +203,7 @@
   }
   .feat p {
     font-family: var(--font-button);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     line-height: 1.5;
     color: var(--text-dim);
     margin: 0;
@@ -212,7 +212,7 @@
   .hints {
     display: flex;
     gap: 24px;
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-family: var(--font-mono);
     color: var(--text-mute);
     letter-spacing: 0.5px;
@@ -225,7 +225,7 @@
     border-radius: 3px;
     color: var(--text);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     margin-right: 4px;
   }
 
@@ -238,7 +238,7 @@
     color: var(--text);
     padding: 8px 16px;
     font-family: var(--font-button);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     font-weight: 500;
     border-radius: var(--radius-btn);
     cursor: pointer;

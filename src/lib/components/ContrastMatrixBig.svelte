@@ -109,7 +109,7 @@
     color: var(--text);
   }
   .head-left h3 {
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     text-transform: uppercase;
     letter-spacing: 1px;
     font-weight: 600;
@@ -121,7 +121,7 @@
   }
   .head-right .k {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
   }
   .head-right input[type="range"] {
@@ -130,7 +130,7 @@
   }
   .head-right .n {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text);
     min-width: 26px;
     text-align: right;
@@ -161,7 +161,7 @@
     text-align: center;
     color: var(--text-mute);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
   }
 
   .mt-wrap {
@@ -198,7 +198,7 @@
   .mt tbody th .hex {
     display: inline-block;
     margin-left: 4px;
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text);
     vertical-align: middle;
   }
@@ -208,18 +208,18 @@
   .mt td {
     width: 64px;
     height: 44px;
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text);
   }
   .mt td .rat {
     display: block;
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     font-weight: 600;
     line-height: 1.1;
   }
   .mt td .lv {
     display: block;
-    font-size: 8px;
+    font-size: calc(8px * var(--schrift));
     text-transform: uppercase;
     letter-spacing: 0.5px;
     opacity: 0.9;
@@ -243,6 +243,26 @@
     }
     .scroll {
       padding: 8px;
+    }
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    header {
+      gap: 8px;
+    }
+    .big-matrix {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .head-left {
+      min-width: 0;
+    }
+    .head-left h3 {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0;
+    }
+    .head-right {
+      flex: none;
     }
   }
 </style>

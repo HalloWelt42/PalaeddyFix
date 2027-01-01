@@ -2,12 +2,24 @@
   import Icon from "./ui/Icon.svelte";
   import Segmented from "./ui/Segmented.svelte";
   import InfoLink from "./ui/InfoLink.svelte";
+  import versionData from "../../../version.json";
   import { ui } from "../stores/ui.svelte";
   import { settings } from "../stores/settings.svelte";
   import { gallery } from "../stores/gallery.svelte";
   import { clearImages } from "../storage/db";
   import { selection } from "../stores/selection.svelte";
   import type { ThemeMode, AlphaMode } from "../storage/schema";
+
+  type Props = {
+    onOpenDonation?: () => void;
+  };
+
+  const { onOpenDonation }: Props = $props();
+
+  function thank(): void {
+    close();
+    onOpenDonation?.();
+  }
 
   let confirmClear = $state<boolean>(false);
 
@@ -83,6 +95,16 @@
               value={settings.state.theme}
               onchange={(v) => settings.setTheme(v)}
             />
+          </div>
+          <div class="row">
+            <div class="label">
+              <div class="name">Schriftgröße</div>
+              <div class="hint">{Math.round(settings.state.fontScale * 100)} %</div>
+            </div>
+            <div class="pair">
+              <button type="button" class="btn" title="Kleiner" disabled={!settings.canScale(-1)} onclick={() => settings.scaleFont(-1)}>A-</button>
+              <button type="button" class="btn" title="Größer" disabled={!settings.canScale(1)} onclick={() => settings.scaleFont(1)}>A+</button>
+            </div>
           </div>
         </section>
 
@@ -228,6 +250,18 @@
             </button>
           </div>
         </section>
+
+        <!-- am Rechner steht das in Kopf und Fuß -->
+        <section class="about">
+          <h3>PaläddyFix {versionData.version}</h3>
+          <div class="row">
+            <button type="button" class="btn" onclick={thank}>
+              <span class="heart"><Icon name="heart" size={14} /></span> Danke sagen
+            </button>
+            <seiten-teilen></seiten-teilen>
+          </div>
+          <seiten-fuss></seiten-fuss>
+        </section>
       </div>
     </div>
   </div>
@@ -262,7 +296,7 @@
   }
   .head h2 {
     font-family: var(--font-button);
-    font-size: 16px;
+    font-size: calc(16px * var(--schrift));
     font-weight: 600;
     color: var(--text);
     letter-spacing: 0.3px;
@@ -290,7 +324,7 @@
     gap: 20px;
   }
   section h3 {
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     text-transform: uppercase;
     letter-spacing: 1.5px;
     color: var(--text-mute);
@@ -311,13 +345,13 @@
     border-top: 0;
   }
   .label .name {
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     color: var(--text);
     margin-bottom: 2px;
   }
   .label .hint {
     font-family: var(--font-button);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     color: var(--text-dim);
   }
   input[type="number"] {
@@ -326,7 +360,7 @@
     color: var(--text);
     padding: 6px 10px;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     border-radius: 3px;
     width: 96px;
     text-align: right;
@@ -342,7 +376,7 @@
     display: flex;
     justify-content: space-between;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text);
     margin-bottom: 6px;
   }
@@ -364,7 +398,7 @@
     border: 1px solid var(--border-strong);
     color: var(--text);
     padding: 8px 14px;
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     border-radius: var(--radius-btn);
     cursor: pointer;
   }
@@ -393,6 +427,41 @@
     }
     .label {
       flex: 1 1 190px;
+    }
+  }
+
+  .pair {
+    display: flex;
+    gap: 6px;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .heart {
+    color: #ef4444;
+    margin-right: 4px;
+  }
+  .about {
+    display: none;
+  }
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .about {
+      display: block;
+    }
+    .about .row {
+      justify-content: space-between;
+    }
+    .about seiten-teilen,
+    .about seiten-fuss {
+      --seite-taste: 44px;
+      font-size: 16px;
+    }
+    .backdrop {
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    .modal {
+      max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     }
   }
 </style>

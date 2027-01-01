@@ -15,6 +15,8 @@
 
   let fileInput = $state<HTMLInputElement | null>(null);
   let importing = $state<boolean>(false);
+  /** Ohne Maus wird ausgewählt, nicht abgelegt */
+  const touch = matchMedia("(hover: none)").matches;
   let query = $state<string>("");
 
   const visibleItems = $derived(
@@ -60,10 +62,10 @@
           <div class="glyph">
             <Icon name="upload" size={36} />
           </div>
-          <h2>Bilder hier ablegen</h2>
+          <h2>{touch ? "Bild öffnen" : "Bilder hier ablegen"}</h2>
           <div class="sub">Screenshots, PNG, JPG, WEBP, GIF, BMP - lokal, ohne Upload.</div>
           <button class="btn btn-primary" type="button" onclick={openPicker}>
-            Dateien auswählen
+            {touch ? "Bilder auswählen" : "Dateien auswählen"}
           </button>
           <div class="hints">
             <span><kbd>⌘</kbd><kbd>V</kbd> Einfügen</span>
@@ -93,7 +95,7 @@
       <div class="group">
         <span class="title">
           <b>Galerie</b> /
-          {#if gallery.items.length === 0}Leer{:else}{gallery.items.length} Bilder{/if}
+          {#if gallery.items.length === 0}Leer{:else}{gallery.items.length} {gallery.items.length === 1 ? "Bild" : "Bilder"}{/if}
         </span>
       </div>
       <div class="group">
@@ -110,7 +112,7 @@
     <div class="body">
       {#if gallery.items.length === 0}
         <div class="gallery-empty">
-          <Icon name="grid" size={48} />
+          <Icon name="images" size={48} />
           <h3>Noch keine Bilder in der Galerie</h3>
           <p>
             Lege hier Screenshots oder Bilder ab, füge per <kbd>⌘</kbd><kbd>V</kbd>
@@ -173,7 +175,7 @@
     gap: 6px;
   }
   .title {
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     color: var(--text-dim);
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -201,7 +203,7 @@
     color: var(--text);
     padding: 6px 10px 6px 30px;
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     border-radius: 3px;
     width: 220px;
     outline: none;
@@ -264,14 +266,14 @@
     border-radius: 50%;
   }
   h2 {
-    font-size: 20px;
+    font-size: calc(20px * var(--schrift));
     font-weight: 600;
     color: var(--text);
     letter-spacing: 0.5px;
     margin-bottom: 8px;
   }
   .sub {
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     color: var(--text-dim);
     margin-bottom: 20px;
   }
@@ -279,7 +281,7 @@
     display: flex;
     justify-content: center;
     gap: 24px;
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-family: var(--font-mono);
     color: var(--text-mute);
     letter-spacing: 0.5px;
@@ -292,12 +294,12 @@
     border-radius: 3px;
     color: var(--text);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     margin-right: 4px;
   }
   .hint-gallery {
     margin-top: 20px;
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     font-family: var(--font-button);
     color: var(--text-dim);
   }
@@ -321,7 +323,7 @@
     place-items: center;
     color: var(--text-mute);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
   }
 
   .gallery-empty {
@@ -339,13 +341,13 @@
   }
   .gallery-empty h3 {
     font-family: var(--font-button);
-    font-size: 18px;
+    font-size: calc(18px * var(--schrift));
     font-weight: 600;
     color: var(--text);
   }
   .gallery-empty p {
     font-family: var(--font-button);
-    font-size: 14px;
+    font-size: calc(14px * var(--schrift));
     line-height: 1.55;
     color: var(--text-dim);
   }
@@ -355,7 +357,7 @@
     border: 1px solid var(--border-strong);
     color: var(--text);
     padding: 8px 14px;
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     border-radius: var(--radius-btn);
     cursor: pointer;
   }
@@ -400,12 +402,31 @@
     .toolbar {
       padding: 0 8px;
     }
+    .title {
+      white-space: nowrap;
+      letter-spacing: 0;
+    }
+    .group:last-child {
+      flex: 0 1 220px;
+      min-width: 0;
+    }
+    .search {
+      flex: 1;
+      min-width: 0;
+    }
     .search input {
-      width: 170px;
+      width: 100%;
+      min-width: 0;
     }
     .gallery-empty {
       margin: 24px auto;
       padding: 0 16px;
+    }
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .toolbar {
+      height: 48px;
     }
   }
 </style>

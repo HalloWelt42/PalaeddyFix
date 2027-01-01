@@ -89,7 +89,7 @@
     padding: 0 14px;
     gap: 14px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
     letter-spacing: 0.5px;
     position: relative;
@@ -119,7 +119,7 @@
   }
   seiten-fuss {
     --seite-taste: var(--h-footer);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     letter-spacing: 0;
     color: var(--text);
   }
@@ -195,6 +195,13 @@
   @media (max-width: 640px) {
     .footer {
       grid-template-columns: 1fr;
+    }
+  }
+
+  /* Telefon: GitHub, Kaffeekasse und Installieren stehen in den Einstellungen */
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .footer {
+      display: none;
     }
   }
 </style>

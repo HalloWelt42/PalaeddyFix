@@ -248,11 +248,11 @@
     padding: 40px 14px;
   }
   .empty p {
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     color: var(--text-dim);
   }
   .empty .sub {
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     max-width: 240px;
     color: var(--text-mute);
   }
@@ -266,7 +266,7 @@
   }
   .lbl {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-dim);
   }
   select {
@@ -275,7 +275,7 @@
     color: var(--text);
     padding: 6px 8px;
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     border-radius: 3px;
     outline: none;
     width: 100%;
@@ -292,7 +292,7 @@
   }
   .pal-name {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -312,7 +312,7 @@
   }
   .ps-more {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
     margin-left: 4px;
   }
@@ -324,7 +324,7 @@
     border: 1px solid var(--border-strong);
     color: var(--text);
     padding: 8px 14px;
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     border-radius: var(--radius-btn);
     cursor: pointer;
     display: inline-flex;
@@ -336,7 +336,7 @@
   }
   .btn.big {
     padding: 12px 14px;
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
   }
   .btn-primary {
     background: var(--text);
@@ -370,7 +370,7 @@
     border: 1px solid var(--err);
     color: var(--err);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     margin-bottom: 12px;
   }
 
@@ -386,7 +386,7 @@
     align-items: baseline;
   }
   .preview-title {
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     text-transform: uppercase;
     letter-spacing: 1.5px;
     color: var(--text-mute);
@@ -394,7 +394,7 @@
   }
   .preview-size {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
   }
   .preview-canvas {
@@ -413,7 +413,7 @@
   }
   .preview-empty {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     color: var(--text-mute);
     padding: 30px;
   }

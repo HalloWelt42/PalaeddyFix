@@ -73,6 +73,24 @@
     }
   }
 
+  // Am Telefon gehört der erste Bildschirm dem Öffnen; die Analyse kommt mit dem ersten Bild
+  const COMPACT =
+    "(max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape)";
+  let panelWaits = false;
+
+  $effect(() => {
+    const id = selection.id;
+    untrack(() => {
+      if (id && panelWaits) {
+        panelWaits = false;
+        ui.setTool("analysis");
+      } else if (!id && matchMedia(COMPACT).matches && ui.panelOpen && ui.activeTool === "analysis") {
+        panelWaits = true;
+        ui.closeTool();
+      }
+    });
+  });
+
   let analysisRun = 0;
   let countedImage: string | null = null;
 
@@ -157,7 +175,7 @@
     <RailRight />
   </div>
   <Footer />
-  <SettingsModal />
+  <SettingsModal onOpenDonation={() => (donationOpen = true)} />
   <InfoPanel />
   <DonationOverlay open={donationOpen} onClose={() => (donationOpen = false)} />
 
@@ -175,7 +193,9 @@
   .app {
     height: 100vh;
     height: 100dvh;
-    background: var(--bg);
+    /* frei von Kameraaussparung und Home-Balken, die Fläche dahinter trägt die Farbe der Leisten */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: var(--surface);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: var(--h-header) 1fr var(--h-footer);

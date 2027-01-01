@@ -36,7 +36,7 @@
     border: 0;
     padding: 4px 10px;
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -54,5 +54,18 @@
   button.active {
     background: var(--text);
     color: var(--bg);
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .seg {
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    button {
+      flex: none;
+      padding: 0 10px;
+      font-size: min(calc(11px * var(--schrift)), 12.4px);
+    }
   }
 </style>

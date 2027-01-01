@@ -134,7 +134,7 @@
   }
   .head h2 {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     font-weight: 600;
     color: var(--text);
     letter-spacing: 0.3px;
@@ -160,7 +160,7 @@
   .label {
     display: block;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -173,7 +173,7 @@
     color: var(--text);
     padding: 8px 10px;
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     border-radius: var(--radius-btn);
     outline: none;
   }
@@ -182,7 +182,7 @@
   }
   .msg {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     color: var(--text);
     line-height: 1.5;
     margin: 0;
@@ -200,7 +200,7 @@
     border: 1px solid var(--border-strong);
     color: var(--text);
     font-family: var(--font-button);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     font-weight: 600;
     padding: 7px 14px;
     border-radius: var(--radius-btn);

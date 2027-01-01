@@ -156,11 +156,11 @@
     padding: 40px 14px;
   }
   .empty p {
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     color: var(--text-dim);
   }
   .empty .sub {
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     max-width: 240px;
     color: var(--text-mute);
   }
@@ -186,7 +186,7 @@
 
   .intro {
     font-family: var(--font-button);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     font-weight: 500;
     color: var(--text-dim);
     line-height: 1.5;
@@ -202,7 +202,7 @@
 
   .hint {
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-weight: 500;
     color: var(--text-dim);
     line-height: 1.5;
@@ -210,18 +210,18 @@
   }
   .hint-inline {
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-mute);
     margin: 4px 0 8px;
   }
   .control .k {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-dim);
   }
   .control .n {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text);
     text-align: right;
   }
@@ -234,7 +234,7 @@
     margin-bottom: 16px;
   }
   .section h3 {
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     text-transform: uppercase;
     letter-spacing: 1.5px;
     color: var(--text-mute);
@@ -268,7 +268,7 @@
   }
   .readable .hex {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text);
   }
   .cell {
@@ -283,12 +283,12 @@
   .cell.on-black { background: #000000; color: #fff; }
   .cell .ratio {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     font-weight: 600;
   }
   .cell .level {
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: calc(9px * var(--schrift));
     padding: 1px 4px;
     border-radius: 2px;
   }
@@ -299,7 +299,7 @@
     display: flex;
     gap: 6px;
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: calc(9px * var(--schrift));
     color: var(--text-mute);
     margin-top: 4px;
   }
@@ -338,19 +338,19 @@
   }
   .pair-hex .hx {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text);
   }
   .pairs .ratio {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text);
     font-weight: 600;
   }
 
   .level {
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: calc(9px * var(--schrift));
     font-weight: 700;
     padding: 2px 6px;
     text-transform: uppercase;
@@ -377,13 +377,13 @@
     gap: 8px;
     align-items: center;
     font-family: var(--font-button);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     color: var(--text-dim);
   }
   .legend-panel b {
     font-family: var(--font-mono);
     color: var(--text);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
   }
 
   /* haftende Ränder nähmen hier den ganzen Platz */

@@ -24,7 +24,11 @@
     | "moon"
     | "desktop"
     | "heart"
-    | "coffee";
+    | "coffee"
+    | "images"
+    | "matrix"
+    | "crop"
+    | "compare";
 
   const MAP: Record<IconName, string> = {
     grid: "table-cells-large",
@@ -52,6 +56,10 @@
     desktop: "desktop",
     heart: "heart",
     coffee: "mug-saucer",
+    images: "images",
+    matrix: "table-cells",
+    crop: "crop-simple",
+    compare: "code-compare",
   };
 </script>
 

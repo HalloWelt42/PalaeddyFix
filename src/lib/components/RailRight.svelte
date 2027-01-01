@@ -8,14 +8,15 @@
     key: ToolKey;
     name: IconName;
     title: string;
+    label: string;
   };
 
   const top: RailItem[] = [
-    { key: "analysis", name: "droplet", title: "Farbanalyse" },
-    { key: "palette", name: "palette", title: "Paletten-Matcher" },
-    { key: "snap", name: "magic", title: "Snap-to-Palette" },
-    { key: "contrast", name: "contrast", title: "WCAG-Kontrast" },
-    { key: "export", name: "download", title: "Export" },
+    { key: "analysis", name: "droplet", label: "Analyse", title: "Farbanalyse" },
+    { key: "palette", name: "compare", label: "Abgleich", title: "Paletten-Matcher" },
+    { key: "snap", name: "magic", label: "Snap", title: "Snap-to-Palette" },
+    { key: "contrast", name: "contrast", label: "Kontrast", title: "WCAG-Kontrast" },
+    { key: "export", name: "download", label: "Export", title: "Export" },
   ];
 </script>
 
@@ -31,6 +32,7 @@
         onclick={() => (open ? ui.closeTool() : ui.setTool(item.key))}
       >
         <Icon name={item.name} size={18} />
+        <span class="label">{item.label}</span>
       </button>
     {/each}
   </div>
@@ -121,6 +123,54 @@
     }
     .group:empty {
       display: none;
+    }
+  }
+
+  .label {
+    display: none;
+  }
+  /* Telefon: jede Taste mit Namen, die Leiste ganz ausgefüllt */
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .rail {
+      padding: 0;
+      align-items: stretch;
+      justify-content: stretch;
+    }
+    .group {
+      flex: var(--anteil, 1);
+      align-items: stretch;
+      justify-content: stretch;
+      gap: 0;
+      min-width: 0;
+      min-height: 0;
+    }
+    .group:empty {
+      display: none;
+    }
+    .rail-btn {
+      flex: 1;
+      width: auto;
+      height: auto;
+      min-width: 0;
+      min-height: 0;
+      align-content: center;
+      gap: 4px;
+      border-radius: 0;
+      color: var(--text-dim);
+    }
+    .rail-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .rail-btn.active::after {
+      display: none;
+    }
+    .label {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: min(calc(11px * var(--schrift)), 13px);
+      line-height: 1;
+      letter-spacing: 0;
     }
   }
 </style>

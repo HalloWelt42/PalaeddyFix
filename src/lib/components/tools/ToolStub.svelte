@@ -36,21 +36,21 @@
     background: var(--info-soft);
     border: 1px solid var(--info-line);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     text-transform: uppercase;
     letter-spacing: 1px;
     color: var(--info);
   }
   h4 {
     font-family: var(--font-button);
-    font-size: 16px;
+    font-size: calc(16px * var(--schrift));
     font-weight: 600;
     color: var(--text);
     letter-spacing: 0.3px;
   }
   p {
     font-family: var(--font-button);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     font-weight: 500;
     color: var(--text-dim);
     max-width: 280px;

@@ -191,7 +191,7 @@
     gap: 6px;
     color: var(--text-dim);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     text-transform: uppercase;
     letter-spacing: 1px;
   }
@@ -201,7 +201,7 @@
   }
   .count {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-mute);
   }
   .actions {
@@ -217,7 +217,7 @@
     border: 1px solid var(--border-strong);
     color: var(--text-dim);
     font-family: var(--font-button);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     font-weight: 600;
     padding: 4px 8px;
     border-radius: var(--radius-btn);
@@ -260,7 +260,7 @@
     display: grid;
     place-items: center;
     color: #fff;
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     font-weight: 700;
     text-shadow: 0 0 3px #000;
   }
@@ -273,7 +273,7 @@
   }
   .hint {
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-mute);
     margin: 0;
   }
@@ -289,9 +289,33 @@
     .btn {
       padding: 7px 11px;
     }
-    .swatches {
-      max-height: 42px;
-      overflow: auto;
+    /* alles in einer Zeile: Anzahl, Farben zum Schieben, Tasten */
+    .wpal:has(.actions) {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+    }
+    .wpal:has(.actions) .head {
+      display: contents;
+    }
+    .wpal:has(.actions) .title b {
+      display: none;
+    }
+    .wpal:has(.actions) .actions {
+      grid-area: 1 / 3;
+      flex-wrap: nowrap;
+    }
+    .wpal:has(.actions) .swatches {
+      grid-area: 1 / 2;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sw {
+      flex: none;
+      width: 28px;
+      height: 32px;
     }
   }
 </style>

@@ -4,6 +4,8 @@
   --font-button: "Quicksand", var(--font-sans);
 
   --phi: 1.618;
+  /* Schriftgrad aus den Einstellungen, am Telefon etwas größer */
+  --schrift: var(--schrift-stufe, 1);
 
   --h-header: 52px;
   --h-footer: 28px;
@@ -86,12 +88,17 @@
  */
 @media (max-width: 900px) and (orientation: portrait) {
   :root {
-    --w-rail: 46px;
+    --schrift: calc(var(--schrift-stufe, 1) * 1.12);
+    --h-header: 48px;
+    --h-footer: 0px;
+    --w-rail: 56px;
   }
 }
 @media (max-width: 960px) and (orientation: landscape) {
   :root {
-    --h-header: 42px;
-    --w-rail: 46px;
+    --schrift: calc(var(--schrift-stufe, 1) * 1.12);
+    --h-header: 46px;
+    --h-footer: 0px;
+    --w-rail: 64px;
   }
 }

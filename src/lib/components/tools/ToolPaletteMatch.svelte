@@ -245,11 +245,11 @@
     padding: 40px 14px;
   }
   .empty p {
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
     color: var(--text-dim);
   }
   .empty .sub {
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     max-width: 240px;
     color: var(--text-mute);
   }
@@ -273,7 +273,7 @@
     border-bottom: 1px solid var(--border);
   }
   .head h3 {
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     text-transform: uppercase;
     letter-spacing: 1.5px;
     color: var(--text);
@@ -281,7 +281,7 @@
   }
   .count {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
   }
 
@@ -291,14 +291,14 @@
     border: 1px solid var(--accent-line);
     border-radius: var(--radius-btn);
     font-family: var(--font-button);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text);
     line-height: 1.4;
     margin: 6px 0;
   }
   .lead {
     font-family: var(--font-button);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     font-weight: 500;
     color: var(--text-dim);
     line-height: 1.5;
@@ -320,14 +320,14 @@
   }
   .th-label {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     text-transform: uppercase;
     letter-spacing: 1px;
     color: var(--text-dim);
   }
   .th-val {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     color: var(--text-dim);
   }
   .th-val b {
@@ -342,7 +342,7 @@
     display: flex;
     justify-content: space-between;
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: calc(9px * var(--schrift));
     color: var(--text-mute);
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -373,7 +373,7 @@
     margin-left: 6px;
     padding: 1px 6px;
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: calc(9px * var(--schrift));
     font-weight: 700;
     color: var(--bg);
     background: var(--accent);
@@ -390,7 +390,7 @@
   }
   .rank {
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: calc(14px * var(--schrift));
     font-weight: 700;
     color: var(--text-mute);
     min-width: 22px;
@@ -398,12 +398,12 @@
   .name b {
     font-weight: 600;
     color: var(--text);
-    font-size: 13px;
+    font-size: calc(13px * var(--schrift));
   }
   .name .author {
     display: block;
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: calc(9px * var(--schrift));
     color: var(--text-mute);
     letter-spacing: 0.5px;
     margin-top: 1px;
@@ -416,13 +416,13 @@
   }
   .score .dE {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: calc(12px * var(--schrift));
     color: var(--text);
     font-weight: 600;
   }
   .score .label {
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: calc(9px * var(--schrift));
     color: var(--text-dim);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -456,7 +456,7 @@
     align-items: center;
     gap: 5px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--accent);
     align-self: flex-start;
   }
@@ -469,7 +469,7 @@
     align-items: center;
     gap: 12px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: calc(10px * var(--schrift));
     color: var(--text-dim);
   }
   .meta b {
@@ -483,7 +483,7 @@
     color: var(--text-dim);
     padding: 3px 8px;
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: calc(9px * var(--schrift));
     text-transform: uppercase;
     letter-spacing: 0.5px;
     cursor: pointer;
@@ -505,7 +505,7 @@
     color: var(--text);
     padding: 6px 12px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: calc(11px * var(--schrift));
     display: flex;
     align-items: center;
     gap: 6px;
@@ -516,13 +516,13 @@
   @media (max-width: 900px) and (orientation: portrait) {
     .flash {
       right: 8px;
-      bottom: calc(var(--h-footer) + var(--w-rail) + 8px);
+      bottom: calc(env(safe-area-inset-bottom) + var(--w-rail) + 8px);
     }
   }
   @media (max-width: 960px) and (orientation: landscape) {
     .flash {
-      right: calc(var(--w-rail) + 8px);
-      bottom: calc(var(--h-footer) + 8px);
+      right: calc(env(safe-area-inset-right) + var(--w-rail) + 8px);
+      bottom: calc(env(safe-area-inset-bottom) + 8px);
     }
   }
 
@@ -532,6 +532,16 @@
       position: static;
       margin: -10px -10px 10px;
       padding: 10px;
+    }
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .meta {
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    .meta .copy-btn {
+      flex: none;
     }
   }
 </style>

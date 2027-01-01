@@ -30,12 +30,14 @@
     { value: "dark", title: "Dunkler Modus", icon: "moon" },
     { value: "system", title: "Systemeinstellung", icon: "desktop" },
   ];
+
+  const activeTheme = $derived(themes.find((t) => t.value === settings.state.theme) ?? themes[2]);
 </script>
 
 <header class="header">
   <div class="logo">
     <span class="logo-mark">
-      <Icon name="palette" size={27} />
+      <img src="{import.meta.env.BASE_URL}logo.svg" alt="" width="32" height="32" />
     </span>
     <div class="logo-name" aria-label={brand}>
       {#each brandChars as ch, i (i)}
@@ -70,6 +72,15 @@
     <!-- Baustein des Appkerns, der Ablauf für GitHub Pages legt ihn dazu -->
     <seiten-teilen></seiten-teilen>
   </div>
+
+  <!-- Telefon: Schriftgrad und Darstellung, Teilen und Dank stehen dort in den Einstellungen -->
+  <div class="compact">
+    <button type="button" title="Schrift kleiner" disabled={!settings.canScale(-1)} onclick={() => settings.scaleFont(-1)}>A-</button>
+    <button type="button" title="Schrift größer" disabled={!settings.canScale(1)} onclick={() => settings.scaleFont(1)}>A+</button>
+    <button type="button" title="{activeTheme.title}, tippen wechselt" onclick={() => settings.nextTheme()}>
+      <Icon name={activeTheme.icon} size={18} />
+    </button>
+  </div>
 </header>
 
 <style>
@@ -87,13 +98,19 @@
     gap: 10px;
     font-weight: 700;
     letter-spacing: 0.5px;
-    font-size: 15px;
+    font-size: calc(15px * var(--schrift));
   }
   .logo-mark {
     display: inline-grid;
     place-items: center;
-    color: #b8a864;
     line-height: 1;
+  }
+  .logo-mark img {
+    display: block;
+    border-radius: 7px;
+  }
+  .compact {
+    display: none;
   }
   .logo-name {
     color: var(--text);
@@ -119,7 +136,7 @@
     transition: filter 0.15s, background 0.15s;
   }
   .love-btn :global(i) {
-    font-size: 16px;
+    font-size: calc(16px * var(--schrift));
     filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.45));
     animation: heartbeat 1.6s ease-in-out infinite;
     will-change: transform;
@@ -174,7 +191,7 @@
 
   seiten-teilen {
     --seite-taste: 30px;
-    font-size: 14px;
+    font-size: calc(14px * var(--schrift));
     color: var(--text-dim);
   }
   seiten-teilen::part(taste) {
@@ -211,6 +228,40 @@
   @media (max-width: 960px) and (orientation: landscape) {
     .logo-name {
       font-size: 24px;
+    }
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .header-right,
+    .love-btn {
+      display: none;
+    }
+    .header {
+      padding: 0 4px 0 10px;
+    }
+    .logo {
+      gap: 8px;
+    }
+    .compact {
+      display: flex;
+    }
+    .compact button {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      background: none;
+      border: 0;
+      color: var(--text-dim);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0;
+      cursor: pointer;
+    }
+    .compact button:disabled {
+      color: var(--text-mute);
+      opacity: 0.5;
     }
   }
 </style>
