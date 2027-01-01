@@ -47,6 +47,9 @@ export type AnalysisResult = {
   downscaleTo: number;
   alpha: AlphaMode;
   totalPixels: number;
+  // Größe, in der gerechnet wurde; fehlt in älteren Einträgen
+  width?: number;
+  height?: number;
   colors: PaletteColor[];
   createdAt: number;
 };
@@ -61,6 +64,7 @@ export type Settings = {
   downscaleTo: number;
   defaultColorCount: number;
   copyFormat: CopyFormat;
+  copyWithAlpha: boolean;
   viewerAsImage: boolean;
   viewerCheckerboard: boolean;
   dropGrid: boolean;
@@ -72,6 +76,7 @@ export const DEFAULT_SETTINGS: Settings = {
   downscaleTo: 1024,
   defaultColorCount: 16,
   copyFormat: "hex",
+  copyWithAlpha: false,
   viewerAsImage: false,
   viewerCheckerboard: true,
   dropGrid: true,

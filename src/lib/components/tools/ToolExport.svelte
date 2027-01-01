@@ -3,6 +3,7 @@
   import CodeBlock from "../ui/CodeBlock.svelte";
   import { analysis } from "../../stores/analysis.svelte";
   import { palettes } from "../../stores/palettes.svelte";
+  import { ui, type ExportSource } from "../../stores/ui.svelte";
   import { rgbToHex } from "../../analysis/convert";
   import {
     downloadOutput,
@@ -12,15 +13,13 @@
   } from "../../export/formats";
   import type { PaletteColor } from "../../storage/schema";
 
-  type SourceKey = "frequent" | "rare" | "working" | string;
-
   let format = $state<ExportFormat>("css");
-  let source = $state<SourceKey>("frequent");
+  const source = $derived(ui.exportSource);
   let flash = $state<string | null>(null);
   let flashTimer: ReturnType<typeof setTimeout> | null = null;
 
   const sourceOptions = $derived.by(() => {
-    const opts: { value: SourceKey; label: string; count: number }[] = [];
+    const opts: { value: ExportSource; label: string; count: number }[] = [];
     if (analysis.colors.length > 0) {
       opts.push({ value: "frequent", label: "Analyse · Häufigste", count: analysis.colors.length });
     }
@@ -28,10 +27,10 @@
       opts.push({ value: "rare", label: "Analyse · Seltenste", count: analysis.rareColors.length });
     }
     if (palettes.working.length > 0) {
-      opts.push({ value: "working", label: "Arbeitspalette", count: palettes.working.length });
+      opts.push({ value: "working", label: "Arbeitspalette (Einzel, Zonal)", count: palettes.working.length });
     }
     for (const p of palettes.items) {
-      opts.push({ value: `own-${p.id}`, label: `Eigene · ${p.name}`, count: p.colors.length });
+      opts.push({ value: `own-${p.id}` as const, label: `Eigene · ${p.name}`, count: p.colors.length });
     }
     return opts;
   });
@@ -64,7 +63,7 @@
   $effect(() => {
     if (sourceOptions.length === 0) return;
     if (!sourceOptions.some((o) => o.value === source)) {
-      source = sourceOptions[0].value;
+      ui.exportSource = sourceOptions[0].value;
     }
   });
 
@@ -118,7 +117,7 @@
 {:else}
   <div class="control">
     <label class="k" for="src">Quelle</label>
-    <select id="src" bind:value={source}>
+    <select id="src" bind:value={ui.exportSource}>
       {#each sourceOptions as opt (opt.value)}
         <option value={opt.value}>{opt.label} · {opt.count}</option>
       {/each}
@@ -283,5 +282,18 @@
     gap: 6px;
     box-shadow: 0 4px 16px #0008;
     z-index: 20;
+  }
+
+  @media (max-width: 900px) and (orientation: portrait) {
+    .flash {
+      right: 8px;
+      bottom: calc(var(--h-footer) + var(--w-rail) + 8px);
+    }
+  }
+  @media (max-width: 960px) and (orientation: landscape) {
+    .flash {
+      right: calc(var(--w-rail) + 8px);
+      bottom: calc(var(--h-footer) + 8px);
+    }
   }
 </style>

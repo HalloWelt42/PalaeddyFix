@@ -221,7 +221,7 @@ export function exportSvg(colors: PaletteColor[]): ExportOutput {
     const x = (i % cols) * size;
     const y = Math.floor(i / cols) * size;
     const opacity = withAlpha ? ` fill-opacity="${(alphaOf(c) / 255).toFixed(3)}"` : "";
-    const label = withAlpha ? `${hex8(c)} -- ${c.percent.toFixed(1)}%` : `${c.hex} -- ${c.percent.toFixed(1)}%`;
+    const label = withAlpha ? `${hex8(c)} - ${c.percent.toFixed(1)}%` : `${c.hex} - ${c.percent.toFixed(1)}%`;
     rects.push(
       `  <rect x="${x}" y="${y}" width="${size}" height="${size}" fill="${c.hex}"${opacity}><title>${label}</title></rect>`,
     );

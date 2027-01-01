@@ -8,7 +8,7 @@ Dracula wurde 2013 von Zeno Rocha entwickelt und hat sich zu einem der meistgenu
 
 ## Besonderheiten
 
-- Alle Akzentfarben haben hohe Chroma und ähnliche Helligkeit -- dadurch wirkt das Schema gleichzeitig lebendig und ausgeglichen.
+- Alle Akzentfarben haben hohe Chroma und ähnliche Helligkeit - dadurch wirkt das Schema gleichzeitig lebendig und ausgeglichen.
 - Offizielle Themes gibt es für mehrere hundert Anwendungen: von Editoren (VS Code, Sublime, Atom) über Terminals bis zu Chat-Clients und Browsern.
 
 ## Typischer Einsatz

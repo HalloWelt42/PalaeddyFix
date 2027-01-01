@@ -120,6 +120,14 @@ samp {
   background: var(--text-mute);
 }
 
+/* Unter 16 px vergrößert iOS beim Antippen die ganze Seite */
+@media (pointer: coarse) {
+  :root body input:not([type="range"]):not([type="checkbox"]),
+  :root body select:not([multiple]):not([size]) {
+    font-size: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

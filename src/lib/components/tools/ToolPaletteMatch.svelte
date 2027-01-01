@@ -4,7 +4,7 @@
   import { analysis } from "../../stores/analysis.svelte";
   import { settings } from "../../stores/settings.svelte";
   import { palettes } from "../../stores/palettes.svelte";
-  import { formatColor, rgbToHex } from "../../analysis/convert";
+  import { formatColor, formatColorA, rgbToHex } from "../../analysis/convert";
   import { listBuiltinPalettes } from "../../palettes/builtin";
   import { matchAllPalettes, perfectMatchIndices } from "../../palettes/match";
   import type { Palette, PaletteMatch } from "../../palettes/schema";
@@ -90,8 +90,10 @@
     showFlash(`${m.palette.name} kopiert`);
   }
 
-  async function copySwatch(rgb: [number, number, number]): Promise<void> {
-    const val = formatColor(rgb, settings.state.copyFormat);
+  async function copySwatch(rgb: [number, number, number], alpha?: number): Promise<void> {
+    const val = settings.state.copyWithAlpha && alpha !== undefined && alpha < 255
+      ? formatColorA(rgb, alpha, settings.state.copyFormat)
+      : formatColor(rgb, settings.state.copyFormat);
     try {
       await navigator.clipboard.writeText(val);
     } catch {
@@ -509,5 +511,27 @@
     gap: 6px;
     box-shadow: 0 4px 16px #0008;
     z-index: 20;
+  }
+
+  @media (max-width: 900px) and (orientation: portrait) {
+    .flash {
+      right: 8px;
+      bottom: calc(var(--h-footer) + var(--w-rail) + 8px);
+    }
+  }
+  @media (max-width: 960px) and (orientation: landscape) {
+    .flash {
+      right: calc(var(--w-rail) + 8px);
+      bottom: calc(var(--h-footer) + 8px);
+    }
+  }
+
+  /* der haftende Kopf nähme hier den ganzen Platz */
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .sticky-top {
+      position: static;
+      margin: -10px -10px 10px;
+      padding: 10px;
+    }
   }
 </style>

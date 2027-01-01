@@ -8,6 +8,6 @@ Beim Snap-to-Palette werden Bildfarben durch Paletten-Farben ersetzt. Ohne weite
 
 ## Varianten
 
-- **Floyd-Steinberg** -- klassisch, verteilt den Fehler auf Nachbarn
-- **Atkinson** -- kontrastreicher, früher von Apple genutzt
-- **Bayer** -- gleichmäßig geordnet, retro-Wirkung
+- **Floyd-Steinberg** - klassisch, verteilt den Fehler auf Nachbarn
+- **Atkinson** - kontrastreicher, früher von Apple genutzt
+- **Bayer** - gleichmäßig geordnet, retro-Wirkung

@@ -1,4 +1,4 @@
-import type { AnalysisResult, StoredImage, StoredPalette, WikipediaCacheEntry } from "./schema";
+import type { AlphaMode, AnalysisResult, StoredImage, StoredPalette, WikipediaCacheEntry } from "./schema";
 
 const DB_NAME = "palaeddyfix";
 const DB_VERSION = 3;
@@ -126,8 +126,13 @@ export async function storageUsage(): Promise<{ used: number; quota: number }> {
   return { used: 0, quota: 0 };
 }
 
-export function analysisKey(imageId: string, colorCount: number): string {
-  return `${imageId}:${colorCount}`;
+export function analysisKey(
+  imageId: string,
+  colorCount: number,
+  alpha: AlphaMode,
+  downscaleTo: number,
+): string {
+  return `${imageId}:${colorCount}:${alpha}:${downscaleTo}`;
 }
 
 export async function putAnalysis(a: AnalysisResult): Promise<void> {
@@ -137,9 +142,11 @@ export async function putAnalysis(a: AnalysisResult): Promise<void> {
 export async function getAnalysis(
   imageId: string,
   colorCount: number,
+  alpha: AlphaMode,
+  downscaleTo: number,
 ): Promise<AnalysisResult | undefined> {
   return tx<AnalysisResult | undefined>(STORE_ANALYSES, "readonly", (s) =>
-    s.get(analysisKey(imageId, colorCount)),
+    s.get(analysisKey(imageId, colorCount, alpha, downscaleTo)),
   );
 }
 
@@ -174,11 +181,9 @@ async function deleteAnalysesFor(imageId: string): Promise<void> {
   );
 }
 
-export async function clearAll(): Promise<void> {
+export async function clearImages(): Promise<void> {
   await tx(STORE_IMAGES, "readwrite", (s) => s.clear());
   await tx(STORE_ANALYSES, "readwrite", (s) => s.clear());
-  await tx(STORE_PALETTES, "readwrite", (s) => s.clear());
-  await tx(STORE_WIKI, "readwrite", (s) => s.clear());
 }
 
 export async function putWikiCache(entry: WikipediaCacheEntry): Promise<void> {

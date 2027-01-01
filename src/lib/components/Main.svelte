@@ -61,7 +61,7 @@
             <Icon name="upload" size={36} />
           </div>
           <h2>Bilder hier ablegen</h2>
-          <div class="sub">Screenshots, PNG, JPG, WEBP, GIF, BMP -- lokal, ohne Upload.</div>
+          <div class="sub">Screenshots, PNG, JPG, WEBP, GIF, BMP - lokal, ohne Upload.</div>
           <button class="btn btn-primary" type="button" onclick={openPicker}>
             Dateien auswählen
           </button>
@@ -72,7 +72,7 @@
           </div>
           {#if gallery.items.length > 0}
             <div class="hint-gallery">
-              {gallery.items.length} Bild{gallery.items.length === 1 ? "" : "er"} in der Galerie -- <button type="button" class="link" onclick={() => ui.setLeft("gallery")}>jetzt öffnen</button>
+              {gallery.items.length} Bild{gallery.items.length === 1 ? "" : "er"} in der Galerie - <button type="button" class="link" onclick={() => ui.setLeft("gallery")}>jetzt öffnen</button>
             </div>
           {/if}
         </div>
@@ -120,10 +120,10 @@
         </div>
       {:else if visibleItems.length === 0}
         <div class="empty">
-          <p>Keine Treffer für „{query}".</p>
+          <p>Keine Treffer für "{query}".</p>
         </div>
       {:else}
-        <Gallery />
+        <Gallery items={visibleItems} />
       {/if}
     </div>
   {/if}
@@ -381,5 +381,31 @@
   .btn-icon:hover {
     color: var(--text);
     background: var(--surface-2);
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .drop {
+      inset: 10px;
+      padding: 8px;
+    }
+    .glyph {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 12px;
+    }
+    /* Tastenkürzel gibt es am Telefon nicht */
+    .hints {
+      display: none;
+    }
+    .toolbar {
+      padding: 0 8px;
+    }
+    .search input {
+      width: 170px;
+    }
+    .gallery-empty {
+      margin: 24px auto;
+      padding: 0 16px;
+    }
   }
 </style>

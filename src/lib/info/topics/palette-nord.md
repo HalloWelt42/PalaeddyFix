@@ -7,10 +7,10 @@ Nord ist ein 2016 von Sven Greb (Arctic Ice Studio) entwickeltes Farbschema, das
 
 ## Aufbau
 
-- **Polar Night** (`nord0`--`nord3`): Vier dunkle Grautöne für Hintergründe und UI-Oberflächen, von fast schwarz bis mittelgrau.
-- **Snow Storm** (`nord4`--`nord6`): Drei helle Grautöne für Text und helle Flächen.
-- **Frost** (`nord7`--`nord10`): Vier kühle Blau-/Türkis-Akzente -- das namensgebende Herz der Palette.
-- **Aurora** (`nord11`--`nord15`): Fünf gedeckte Akzente in Rot, Orange, Gelb, Grün und Lila für Syntax-Highlighting.
+- **Polar Night** (`nord0` bis `nord3`): Vier dunkle Grautöne für Hintergründe und UI-Oberflächen, von fast schwarz bis mittelgrau.
+- **Snow Storm** (`nord4` bis `nord6`): Drei helle Grautöne für Text und helle Flächen.
+- **Frost** (`nord7` bis `nord10`): Vier kühle Blau-/Türkis-Akzente - das namensgebende Herz der Palette.
+- **Aurora** (`nord11` bis `nord15`): Fünf gedeckte Akzente in Rot, Orange, Gelb, Grün und Lila für Syntax-Highlighting.
 
 ## Warum beliebt
 

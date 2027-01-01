@@ -11,7 +11,7 @@ Median-Cut ist ein klassisches Verfahren, um viele Farben eines Bildes auf eine 
 - Alle Pixel landen in einer einzigen Kiste.
 - Die Kiste mit der größten Spannweite (Rot, Grün oder Blau) wird am Median der längsten Achse geteilt.
 - Das wiederholt sich, bis so viele Kisten vorhanden sind, wie Farben gewünscht werden.
-- Für jede Kiste wird der Farbdurchschnitt berechnet -- das ergibt die finale Palette.
+- Für jede Kiste wird der Farbdurchschnitt berechnet - das ergibt die finale Palette.
 
 ## Warum nicht einfach zählen?
 
@@ -25,4 +25,4 @@ Der Median ist der Wert in der Mitte einer sortierten Reihe. Sortiert man alle W
 - **Gerade Anzahl:** Üblich ist der Durchschnitt der beiden Mittelwerte. Für `[1, 3, 6, 7]` liegt der Median bei `4,5`.
 - **Im Vergleich zum Mittelwert:** Der Median bleibt stabil, wenn es einzelne Ausreißer gibt. Ein Gehalts-Ausreißer ändert den Mittelwert spürbar, den Median dagegen kaum.
 
-Bei Median-Cut wird der Median verwendet, weil er die Pixel einer Kiste in zwei gleich große Hälften teilt -- unabhängig davon, ob der Farbverlauf eine ausgefranste oder eine kompakte Verteilung hat.
+Bei Median-Cut wird der Median verwendet, weil er die Pixel einer Kiste in zwei gleich große Hälften teilt - unabhängig davon, ob der Farbverlauf eine ausgefranste oder eine kompakte Verteilung hat.

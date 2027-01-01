@@ -7,9 +7,9 @@
   const version = (versionData as { version: string }).version;
 
   const selectedName = $derived.by(() => {
-    if (!selection.id) return "---";
+    if (!selection.id) return "-";
     const item = gallery.items.find((i) => i.id === selection.id);
-    return item?.name ?? "---";
+    return item?.name ?? "-";
   });
 
   const topColor = $derived(analysis.colors[0] ?? null);
@@ -166,8 +166,6 @@
   /* Telefon: nur die Fußzeile der Seite, die Messwerte brauchen mehr Platz */
   @media (max-width: 640px) {
     .footer {
-      width: 100vw;
-      box-sizing: border-box;
       grid-template-columns: 1fr;
       justify-items: center;
     }
@@ -180,5 +178,23 @@
   @keyframes pulse {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.3; }
+  }
+
+  /* Hier stehen die Messwerte schon in Bildansicht und Farbanalyse */
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .group.mid {
+      display: none;
+    }
+    .footer {
+      grid-template-columns: auto 1fr;
+    }
+    .group.right {
+      justify-content: flex-end;
+    }
+  }
+  @media (max-width: 640px) {
+    .footer {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

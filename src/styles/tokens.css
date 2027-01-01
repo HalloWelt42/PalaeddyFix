@@ -78,3 +78,20 @@
     --err: #dc2626;
   }
 }
+
+/*
+ * Kleine Fenster. Zwei Lagen, in allen Bausteinen dieselben Bedingungen:
+ *   hochkant  (max-width: 900px) and (orientation: portrait)   alles untereinander
+ *   quer      (max-width: 960px) and (orientation: landscape)  Bild und Werkzeug je zur Hälfte
+ */
+@media (max-width: 900px) and (orientation: portrait) {
+  :root {
+    --w-rail: 46px;
+  }
+}
+@media (max-width: 960px) and (orientation: landscape) {
+  :root {
+    --h-header: 42px;
+    --w-rail: 46px;
+  }
+}

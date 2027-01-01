@@ -120,7 +120,7 @@
 
   function onDelete(id: string, name: string): void {
     deleteId = id;
-    deleteMessage = `Palette „${name}" unwiderruflich löschen?`;
+    deleteMessage = `Palette "${name}" unwiderruflich löschen?`;
     deleteOpen = true;
   }
 
@@ -264,7 +264,7 @@
         <Icon name="palette" size={48} />
         <h3>Noch keine eigenen Paletten</h3>
         <p>
-          In der Analyse findest du einen Button <b>Als Palette speichern</b> --
+          In der Analyse findest du einen Button <b>Als Palette speichern</b> -
           damit legst du die aktuelle Farbauswahl hier ab. Du kannst sie später
           umbenennen, anpinnen oder wieder löschen.
         </p>
@@ -386,7 +386,7 @@
                   type="button"
                   class="sw sw-del"
                   style="background: {rgbToHex(rgb)};"
-                  title="{rgbToHex(rgb)} – Klick entfernt diese Farbe"
+                  title="{rgbToHex(rgb)} - Klick entfernt diese Farbe"
                   onclick={() => void palettes.removeColorAt(pal.id, i)}
                   aria-label="Farbe {rgbToHex(rgb)} entfernen"
                 ></button>
@@ -549,7 +549,7 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
     gap: 12px;
   }
   .own-controls {
@@ -878,5 +878,35 @@
     font-size: 14px;
     line-height: 1.55;
     color: var(--text-dim);
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .toolbar {
+      height: 42px;
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+    .title .sub {
+      display: none;
+    }
+    .body {
+      padding: 10px 8px;
+    }
+    .compare-bar {
+      flex-wrap: wrap;
+    }
+  }
+  @media (hover: none) {
+    .pin-btn,
+    .pal-info,
+    .collapse-btn,
+    .mini {
+      width: 32px;
+      height: 32px;
+    }
+    .swatches .sw-del {
+      width: 26px;
+      height: 26px;
+    }
   }
 </style>

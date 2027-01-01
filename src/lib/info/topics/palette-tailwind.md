@@ -11,7 +11,7 @@ Tailwind CSS ist ein Utility-First-CSS-Framework, das 2017 von Adam Wathan vorge
 - **Shade 50**: Hintergrund, fast weiß.
 - **Shade 500**: Standard-Akzentfarbe, mittlere Helligkeit.
 - **Shade 900/950**: Text oder sehr dunkler Hintergrund.
-- Alle Schritte sind perzeptiv nahezu linear gestaffelt -- gut für gleichmäßige Kontraste.
+- Alle Schritte sind perzeptiv nahezu linear gestaffelt - gut für gleichmäßige Kontraste.
 
 ## Warum bekannt
 

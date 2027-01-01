@@ -42,6 +42,12 @@
     letter-spacing: 0.5px;
     cursor: pointer;
   }
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    button {
+      padding: 5px 7px;
+      letter-spacing: 0.2px;
+    }
+  }
   button + button {
     border-left: 1px solid var(--border-strong);
   }

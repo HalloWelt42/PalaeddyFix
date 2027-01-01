@@ -10,7 +10,7 @@ Tokyo Night ist ein 2020 von Enkia veröffentlichtes Dark-Theme, inspiriert vom 
 - Dunkler, kühler Hintergrund mit leichtem Blaustich (`#1a1b26`).
 - Helle, leicht violette Textfarbe (`#c0caf5`).
 - Neon-artige Akzente: **Rot** (`#f7768e`), **Grün** (`#9ece6a`), **Cyan** (`#7dcfff`), **Blau** (`#7aa2f7`), **Lila** (`#bb9af7`), **Gelb** (`#e0af68`).
-- Einzelne „Storm"-Variante mit etwas hellerem Hintergrund für weniger starken Kontrast.
+- Einzelne "Storm"-Variante mit etwas hellerem Hintergrund für weniger starken Kontrast.
 
 ## Warum beliebt
 

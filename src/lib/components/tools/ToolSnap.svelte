@@ -31,8 +31,7 @@
   $effect(() => {
     if (allPalettes.length === 0) return;
     if (!allPalettes.some((p) => p.id === selectedPaletteId)) {
-      const firstActive = activeStored[0] ?? activeBuiltin[0] ?? allPalettes[0];
-      if (firstActive) selectedPaletteId = firstActive.id;
+      selectedPaletteId = (activeStored[0] ?? activeBuiltin[0] ?? allPalettes[0]).id;
     }
   });
   let ditherMode = $state<DitherMode>("floyd-steinberg");
@@ -62,10 +61,7 @@
   });
 
   const allPalettes = $derived.by<Palette[]>(() => {
-    if (activeBuiltin.length === 0 && activeStored.length === 0) {
-      return [...ownPalettes, ...builtin];
-    }
-    return [...ownPalettes, ...activeStored, ...activeBuiltin];
+    return [...ownPalettes, ...activeStored, ...builtin];
   });
   const selectedPalette = $derived(
     allPalettes.find((p) => p.id === selectedPaletteId) ?? allPalettes[0],
@@ -154,6 +150,13 @@
         <optgroup label="Aus aktuellem Bild">
           {#each ownPalettes as pal (pal.id)}
             <option value={pal.id}>{pal.name}</option>
+          {/each}
+        </optgroup>
+      {/if}
+      {#if activeStored.length > 0}
+        <optgroup label="Eigene">
+          {#each activeStored as pal (pal.id)}
+            <option value={pal.id}>{pal.name} ({pal.colors.length})</option>
           {/each}
         </optgroup>
       {/if}

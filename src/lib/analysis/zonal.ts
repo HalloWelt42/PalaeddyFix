@@ -1,3 +1,5 @@
+import type { AlphaMode } from "../storage/schema";
+
 export type Zone = {
   x: number;
   y: number;
@@ -11,6 +13,7 @@ export async function computeZones(
   blob: Blob,
   gridSize: number,
   region?: ZoneRegion | null,
+  alpha: AlphaMode = "factor",
 ): Promise<Zone[]> {
   const bitmap = await createImageBitmap(blob);
   try {
@@ -40,12 +43,22 @@ export async function computeZones(
     for (let y = 0; y < g; y++) {
       for (let x = 0; x < g; x++) {
         const i = (y * g + x) * 4;
-        zones.push({
-          x,
-          y,
-          rgb: [data[i], data[i + 1], data[i + 2]],
-          alpha: data[i + 3],
-        });
+        const r = data[i];
+        const gCh = data[i + 1];
+        const b = data[i + 2];
+        const a = data[i + 3];
+        if (a < 8 && alpha !== "factor") continue;
+        if (alpha === "factor" && a < 255) {
+          const f = a / 255;
+          zones.push({
+            x,
+            y,
+            rgb: [Math.round(r * f), Math.round(gCh * f), Math.round(b * f)],
+            alpha: a,
+          });
+        } else {
+          zones.push({ x, y, rgb: [r, gCh, b], alpha: a });
+        }
       }
     }
     return zones;

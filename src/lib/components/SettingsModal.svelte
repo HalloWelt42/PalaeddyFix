@@ -5,7 +5,7 @@
   import { ui } from "../stores/ui.svelte";
   import { settings } from "../stores/settings.svelte";
   import { gallery } from "../stores/gallery.svelte";
-  import { clearAll } from "../storage/db";
+  import { clearImages } from "../storage/db";
   import { selection } from "../stores/selection.svelte";
   import type { ThemeMode, AlphaMode } from "../storage/schema";
 
@@ -42,7 +42,7 @@
       return;
     }
     await selection.select(null);
-    await clearAll();
+    await clearImages();
     gallery.items = [];
     await gallery.refreshUsage();
     confirmClear = false;
@@ -115,10 +115,13 @@
               max="4096"
               step="64"
               value={settings.state.downscaleTo}
-              oninput={(e) =>
-                settings.update({
-                  downscaleTo: Number((e.currentTarget as HTMLInputElement).value),
-                })}
+              onchange={(e) => {
+                const input = e.currentTarget as HTMLInputElement;
+                const edge = Number(input.value) || settings.state.downscaleTo;
+                const downscaleTo = Math.max(256, Math.min(4096, Math.round(edge)));
+                input.value = String(downscaleTo);
+                settings.update({ downscaleTo });
+              }}
             />
           </div>
           <div class="row">
@@ -372,5 +375,24 @@
   .btn.danger:hover {
     background: var(--err);
     color: #fff;
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .modal {
+      max-width: calc(100vw - 16px);
+      max-height: calc(100dvh - 16px);
+    }
+    .body {
+      padding: 12px;
+    }
+    /* Name über breiten Schaltern, Zahl und Haken daneben */
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+    .label {
+      flex: 1 1 190px;
+    }
   }
 </style>

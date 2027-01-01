@@ -233,4 +233,16 @@
   .mt td.lvl-aal { background: rgba(234, 179, 8, 0.35); color: #fff; }
   .mt td.lvl-ui { background: rgba(161, 98, 7, 0.4); color: #fff; }
   .mt td.lvl-fail { background: rgba(127, 29, 29, 0.45); color: var(--text-dim); }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    header {
+      padding: 4px 8px;
+    }
+    .head-right input[type="range"] {
+      width: 90px;
+    }
+    .scroll {
+      padding: 8px;
+    }
+  }
 </style>

@@ -98,7 +98,7 @@
           <h3 class="intro-title">PaläddyFix unterstützen</h3>
           <p class="intro-text">
             PaläddyFix ist ein nicht-kommerzielles Open-Source-Projekt und läuft
-            komplett lokal in deinem Browser -- ohne Tracker, ohne Upload. Wenn
+            komplett lokal in deinem Browser - ohne Tracker, ohne Upload. Wenn
             dir das Werkzeug gefällt, freue ich mich über eine kleine
             Unterstützung.
           </p>
@@ -457,5 +457,20 @@
     30% { transform: scale(1); }
     45% { transform: scale(1.15); }
     60% { transform: scale(1); }
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .modal {
+      max-width: calc(100vw - 16px);
+      max-height: calc(100dvh - 16px);
+    }
+    .body {
+      padding: 16px 12px;
+      gap: 14px;
+    }
+    .crypto-detail {
+      padding: 10px;
+      gap: 10px;
+    }
   }
 </style>

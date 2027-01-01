@@ -45,9 +45,8 @@ export async function blobToPixels(
     const ignoreAlpha = alpha === "ignore";
     for (let i = 0; i < data.length; i += 4) {
       const a = data[i + 3];
-      if (ignoreAlpha && a < 8) continue;
+      if (a < 8) continue;
       if (keepAlpha) {
-        if (a < 8) continue;
         pixels.push([data[i], data[i + 1], data[i + 2]]);
         alphas.push(a);
       } else if (ignoreAlpha) {

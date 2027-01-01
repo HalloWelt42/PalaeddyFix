@@ -108,7 +108,7 @@
   <section class="section">
     <h3>Beste Paare</h3>
     <p class="hint">
-      Die Farbpaare aus dem Bild mit dem größten Kontrast -- Kandidaten
+      Die Farbpaare aus dem Bild mit dem größten Kontrast - Kandidaten
       für Text und Hintergrund.
     </p>
     <ul class="pairs">
@@ -139,7 +139,7 @@
       <li><span class="level lvl-aa">AA</span> <b>≥ 4.5:1</b> Normal-Text, gesetzlicher Standard</li>
       <li><span class="level lvl-aal">AA Large</span> <b>≥ 3:1</b> Großtext und UI-Bedienelemente</li>
       <li><span class="level lvl-ui">UI</span> <b>≥ 1.5:1</b> nur große Flächen, nicht für Text</li>
-      <li><span class="level lvl-fail">—</span> <b>&lt; 1.5:1</b> nicht ausreichend</li>
+      <li><span class="level lvl-fail">-</span> <b>&lt; 1.5:1</b> nicht ausreichend</li>
     </ul>
   </section>
 {/if}
@@ -384,5 +384,22 @@
     font-family: var(--font-mono);
     color: var(--text);
     font-size: 11px;
+  }
+
+  /* haftende Ränder nähmen hier den ganzen Platz */
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .sticky-top,
+    .sticky-bottom {
+      position: static;
+      margin-left: -10px;
+      margin-right: -10px;
+      padding: 10px;
+    }
+    .sticky-top {
+      margin-top: -10px;
+    }
+    .sticky-bottom {
+      margin-bottom: -10px;
+    }
   }
 </style>

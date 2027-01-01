@@ -33,6 +33,8 @@
 
   const MAG_SIZE = 140;
   const MAG_ZOOM = 12;
+  // Lupe samt Farbwerten daneben
+  const PICKER_WIDTH = MAG_SIZE + 130;
 
   const item = $derived(gallery.items.find((i) => i.id === selection.id));
 
@@ -95,16 +97,31 @@
     return { x, y };
   }
 
-  function onCanvasDown(e: MouseEvent): void {
-    if (!selection.rectTool) return;
+  let suppressClick = false;
+
+  function onCanvasDown(e: PointerEvent): void {
+    suppressClick = false;
+    if (!selection.rectTool || e.button !== 0) return;
     const p = toImageCoords(e);
     if (!p) return;
     e.preventDefault();
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     dragStart = p;
     dragCurrent = p;
   }
 
-  function onCanvasUp(e: MouseEvent): void {
+  function onCanvasDrag(e: PointerEvent): void {
+    if (!dragStart) return;
+    const p = toImageCoords(e);
+    if (p) dragCurrent = p;
+  }
+
+  function onCanvasCancel(): void {
+    dragStart = null;
+    dragCurrent = null;
+  }
+
+  function onCanvasUp(e: PointerEvent): void {
     if (!selection.rectTool || !dragStart) return;
     e.preventDefault();
     const end = toImageCoords(e) ?? dragStart;
@@ -114,6 +131,8 @@
     const h = Math.abs(end.y - dragStart.y);
     if (w >= 4 && h >= 4) {
       selection.setRegion({ x, y, w, h });
+      // der Klick nach dem Aufziehen soll keine Farbe kopieren
+      suppressClick = true;
     }
     dragStart = null;
     dragCurrent = null;
@@ -121,11 +140,7 @@
 
   function onCanvasMove(e: MouseEvent): void {
     if (!canvasEl) return;
-    if (dragStart) {
-      const p = toImageCoords(e);
-      if (p) dragCurrent = p;
-      return;
-    }
+    if (dragStart) return;
     const ctx = canvasEl.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
     const rect = canvasEl.getBoundingClientRect();
@@ -140,9 +155,9 @@
     hoverImgX = x;
     hoverImgY = y;
     const wrapRect = wrapperEl?.getBoundingClientRect();
-    if (wrapRect) {
-      hoverX = e.clientX - wrapRect.left;
-      hoverY = e.clientY - wrapRect.top;
+    if (wrapRect && wrapperEl) {
+      hoverX = e.clientX - wrapRect.left + wrapperEl.scrollLeft;
+      hoverY = e.clientY - wrapRect.top + wrapperEl.scrollTop;
     }
     scheduleAutoRefresh();
   }
@@ -160,13 +175,11 @@
       : selection.region;
     if (!src) return null;
     const rect = canvasEl.getBoundingClientRect();
-    const wrapRect = wrapperEl?.getBoundingClientRect();
-    if (!wrapRect) return null;
     const scaleX = rect.width / canvasEl.width;
     const scaleY = rect.height / canvasEl.height;
     return {
-      left: rect.left - wrapRect.left + src.x * scaleX,
-      top: rect.top - wrapRect.top + src.y * scaleY,
+      left: canvasEl.offsetLeft + src.x * scaleX,
+      top: canvasEl.offsetTop + src.y * scaleY,
       width: src.w * scaleX,
       height: src.h * scaleY,
       dragging: !!dragStart,
@@ -190,32 +203,50 @@
     );
   });
 
+  // Neben dem Zeiger, aber immer ganz im sichtbaren Ausschnitt
+  const pickerPos = $derived.by(() => {
+    const left = hoverX + (hoverX > 220 ? -(MAG_SIZE + 16) : 16);
+    const top = hoverY + (hoverY > 220 ? -(MAG_SIZE + 16) : 16);
+    if (!wrapperEl) return { left, top };
+    const { scrollLeft, scrollTop, clientWidth, clientHeight } = wrapperEl;
+    const clamp = (v: number, min: number, max: number): number =>
+      Math.max(min, Math.min(v, Math.max(min, max)));
+    return {
+      left: clamp(left, scrollLeft + 4, scrollLeft + clientWidth - PICKER_WIDTH - 4),
+      top: clamp(top, scrollTop + 4, scrollTop + clientHeight - MAG_SIZE - 4),
+    };
+  });
+
   function onCanvasLeave(): void {
     hoverRgb = null;
     hoverAlpha = 255;
   }
 
   async function onCanvasClick(): Promise<void> {
+    if (suppressClick) {
+      suppressClick = false;
+      return;
+    }
     if (!hoverRgb) return;
     if (picker.active) {
       const hex = rgbToHex(hoverRgb);
       const added = palettes.workingAdd([hoverRgb[0], hoverRgb[1], hoverRgb[2]]);
-      if (added) triggerFlash(`+ ${hex}`);
+      if (added) triggerFlash(`Gesammelt: ${hex}`);
       else {
         picker.flashDuplicate(hex);
-        triggerFlash(`${hex} schon drin`);
+        triggerFlash(`Schon gesammelt: ${hex}`);
       }
       queueMicrotask(redrawCanvas);
       return;
     }
-    const val = hasAlpha(hoverAlpha)
+    const val = settings.state.copyWithAlpha && hasAlpha(hoverAlpha)
       ? formatColorA(hoverRgb, hoverAlpha, settings.state.copyFormat)
       : formatColor(hoverRgb, settings.state.copyFormat);
     try {
       await navigator.clipboard.writeText(val);
-      triggerFlash(val);
+      triggerFlash(`Kopiert: ${val}`);
     } catch {
-      triggerFlash(`kopiert: ${val}`);
+      triggerFlash(`Kopieren nicht möglich: ${val}`);
     }
     queueMicrotask(redrawCanvas);
   }
@@ -241,7 +272,7 @@
   const hoverHex = $derived(hoverRgb ? rgbToHex(hoverRgb) : "");
   const hoverOut = $derived(
     hoverRgb
-      ? hasAlpha(hoverAlpha)
+      ? settings.state.copyWithAlpha && hasAlpha(hoverAlpha)
         ? formatColorA(hoverRgb, hoverAlpha, settings.state.copyFormat)
         : formatColor(hoverRgb, settings.state.copyFormat)
       : "",
@@ -257,8 +288,8 @@
     <div class="meta-head">
       {#if item}
         <b>{item.name}</b> &nbsp;
-        <span>{item.width} × {item.height}</span> &nbsp;
-        <span>{formatSize(item.size)}</span>
+        <span class="dim">{item.width} × {item.height}</span> &nbsp;
+        <span class="dim">{formatSize(item.size)}</span>
       {/if}
     </div>
     <div class="spacer"></div>
@@ -295,8 +326,10 @@
       onmousemove={onCanvasMove}
       onmouseleave={onCanvasLeave}
       onclick={onCanvasClick}
-      onmousedown={onCanvasDown}
-      onmouseup={onCanvasUp}
+      onpointerdown={onCanvasDown}
+      onpointermove={onCanvasDrag}
+      onpointerup={onCanvasUp}
+      onpointercancel={onCanvasCancel}
     ></canvas>
     {#if settings.state.viewerAsImage && selection.fullBlobUrl}
       <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -308,8 +341,10 @@
         onmousemove={onCanvasMove}
         onmouseleave={onCanvasLeave}
         onclick={onCanvasClick}
-        onmousedown={onCanvasDown}
-        onmouseup={onCanvasUp}
+        onpointerdown={onCanvasDown}
+        onpointermove={onCanvasDrag}
+        onpointerup={onCanvasUp}
+        onpointercancel={onCanvasCancel}
         draggable="false"
       />
     {/if}
@@ -321,11 +356,9 @@
       ></div>
     {/if}
     {#if hoverRgb}
-      {@const offX = hoverX > 220 ? -(MAG_SIZE + 16) : 16}
-      {@const offY = hoverY > 220 ? -(MAG_SIZE + 16) : 16}
       <div
         class="picker"
-        style="left:{hoverX + offX}px; top:{hoverY + offY}px;"
+        style="left:{pickerPos.left}px; top:{pickerPos.top}px;"
       >
         <div
           class="mag"
@@ -350,7 +383,7 @@
     {/if}
     {#if flash}
       <div class="flash">
-        <Icon name="check" size={12} /> Kopiert: {flash}
+        <Icon name="check" size={12} /> {flash}
       </div>
     {/if}
   </div>
@@ -424,7 +457,7 @@
   .canvas-wrap {
     position: relative;
     min-height: 0;
-    overflow: hidden;
+    overflow: auto;
     background-color: var(--surface-2);
     background-image: repeating-conic-gradient(
       rgba(255, 255, 255, 0.04) 0 90deg,
@@ -443,8 +476,6 @@
   canvas,
   .viewer-img {
     grid-area: 1 / 1;
-    max-width: 100%;
-    max-height: 100%;
     display: block;
     image-rendering: auto;
     cursor: crosshair;
@@ -467,7 +498,7 @@
     align-items: flex-start;
     gap: 8px;
     z-index: 4;
-    will-change: left, top;
+    will-change: transform;
     transform: translateZ(0);
   }
   .mag {
@@ -619,8 +650,10 @@
     border-color: var(--accent-line);
     color: var(--text);
   }
-  .rect-mode canvas {
+  .rect-mode canvas,
+  .rect-mode .viewer-img {
     cursor: crosshair;
+    touch-action: none;
   }
   .region-overlay {
     position: absolute;
@@ -634,5 +667,59 @@
   }
   .btn:hover {
     border-color: var(--text);
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .viewer {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
+      gap: 6px;
+      padding: 8px;
+    }
+    .head {
+      gap: 8px;
+    }
+    .btn {
+      white-space: nowrap;
+    }
+    .spacer,
+    .dim {
+      display: none;
+    }
+    .meta-head {
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+    .meta-head b {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    /* Bild immer ganz im Ausschnitt */
+    .canvas-wrap {
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      overflow: hidden;
+    }
+    canvas,
+    .viewer-img {
+      max-width: 100%;
+      max-height: 100%;
+    }
+    .footline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 14px;
+      padding: 5px 8px;
+      font-size: 10px;
+    }
+    .cell {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 5px;
+    }
+    .k {
+      letter-spacing: 0;
+    }
   }
 </style>

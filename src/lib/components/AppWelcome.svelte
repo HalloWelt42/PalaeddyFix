@@ -26,7 +26,7 @@
     {
       icon: "upload",
       title: "Lokal und privat",
-      text: "Drag-and-drop, Zwischenablage oder Datei-Dialog -- alles läuft im Browser, nichts verlässt deinen Rechner.",
+      text: "Drag-and-drop, Zwischenablage oder Datei-Dialog - alles läuft im Browser, nichts verlässt deinen Rechner.",
     },
     {
       icon: "palette",
@@ -46,12 +46,12 @@
     {
       icon: "magic",
       title: "Snap und Matching",
-      text: "Bilder auf eine Zielpalette reduzieren -- mit oder ohne Dithering (Floyd-Steinberg, Atkinson, Bayer).",
+      text: "Bilder auf eine Zielpalette reduzieren - mit oder ohne Dithering (Floyd-Steinberg, Atkinson, Bayer).",
     },
     {
       icon: "download",
       title: "Export in viele Formate",
-      text: "CSS, SCSS, Tailwind, Swift, Kotlin, Dart, Python, JSON -- mit CSS-Named-Colors wo sinnvoll.",
+      text: "CSS, SCSS, Tailwind, Swift, Kotlin, Dart, Python, JSON - mit CSS-Named-Colors wo sinnvoll.",
     },
   ];
 </script>
@@ -63,11 +63,11 @@
     </div>
     <h1>PaläddyFix</h1>
     <p class="tagline">
-      Das Farbwerkzeug für Designer und Entwickler -- vollständig lokal,
+      Das Farbwerkzeug für Designer und Entwickler - vollständig lokal,
       ohne Konto, ohne Tracker.
     </p>
     <p class="lead">
-      Wähle links eine Ansicht oder lege direkt ein Bild ab. PaläddyFix
+      Wähle eine Ansicht oder lege direkt ein Bild ab. PaläddyFix
       extrahiert Paletten, prüft Kontraste, rechnet Farbräume um und
       exportiert in gängige Formate.
     </p>
@@ -166,7 +166,7 @@
 
   .features {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
     gap: 12px;
     max-width: 960px;
     width: 100%;
@@ -257,5 +257,15 @@
   .btn-primary:hover {
     opacity: 0.9;
     background: var(--text);
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .welcome {
+      padding: 20px 12px;
+      gap: 20px;
+    }
+    .hints {
+      display: none;
+    }
   }
 </style>

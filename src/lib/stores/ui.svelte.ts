@@ -1,10 +1,14 @@
 export type ToolKey = "analysis" | "palette" | "snap" | "contrast" | "export";
 export type LeftTab = "drop" | "gallery" | "palettes" | "contrast" | "info";
 
+// own-<Kennung> steht für eine gespeicherte Palette
+export type ExportSource = "frequent" | "rare" | "working" | `own-${string}`;
+
 class UIStore {
   activeTool = $state<ToolKey>("analysis");
   activeLeft = $state<LeftTab | null>("drop");
   panelOpen = $state<boolean>(true);
+  exportSource = $state<ExportSource>("frequent");
   settingsOpen = $state<boolean>(false);
   contrastMatrixFull = $state<boolean>(false);
 
@@ -16,6 +20,11 @@ class UIStore {
     } else if (this.activeLeft === "contrast") {
       this.activeLeft = null;
     }
+  }
+
+  openExport(source: ExportSource): void {
+    this.exportSource = source;
+    this.setTool("export");
   }
 
   setLeft(tab: LeftTab | null): void {

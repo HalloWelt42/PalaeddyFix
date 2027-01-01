@@ -4,7 +4,7 @@ subtitle: Klassische Terminal-Farben
 wikipedia: https://de.wikipedia.org/wiki/ANSI-Escapesequenz
 ---
 
-Die ANSI-16-Palette besteht aus den klassischen 16 Farben, die seit den frühen Tagen der Textterminals per ANSI-Escape-Sequenzen gesteuert werden: 8 Grundfarben (Schwarz, Rot, Grün, Gelb, Blau, Magenta, Cyan, Weiß) plus deren „hell"-Varianten.
+Die ANSI-16-Palette besteht aus den klassischen 16 Farben, die seit den frühen Tagen der Textterminals per ANSI-Escape-Sequenzen gesteuert werden: 8 Grundfarben (Schwarz, Rot, Grün, Gelb, Blau, Magenta, Cyan, Weiß) plus deren "hell"-Varianten.
 
 ## Wie es funktioniert
 
@@ -12,7 +12,7 @@ In der Shell werden diese Farben per Steuercodes wie `\x1b[31m` (rot) gesetzt un
 
 ## Historische Bedeutung
 
-Die Palette stammt aus einer Zeit, als Monitore nur wenige Farben gleichzeitig darstellen konnten. Sie ist bis heute der kleinste gemeinsame Nenner: jeder Terminal-Emulator auf jedem Betriebssystem unterstützt sie. Die genauen RGB-Werte variieren zwischen Terminals (die "rot" in xterm ist nicht ganz das gleiche wie in iTerm) -- daher gibt es auch viele Custom-ANSI-Paletten wie Solarized oder Gruvbox, die dieselben 16 Slots neu einfärben.
+Die Palette stammt aus einer Zeit, als Monitore nur wenige Farben gleichzeitig darstellen konnten. Sie ist bis heute der kleinste gemeinsame Nenner: jeder Terminal-Emulator auf jedem Betriebssystem unterstützt sie. Die genauen RGB-Werte variieren zwischen Terminals (die "rot" in xterm ist nicht ganz das gleiche wie in iTerm) - daher gibt es auch viele Custom-ANSI-Paletten wie Solarized oder Gruvbox, die dieselben 16 Slots neu einfärben.
 
 ## Typischer Einsatz
 

@@ -3,7 +3,7 @@ title: Rosé Pine
 subtitle: "All natural pine, faux fur and a bit of soho vibes for the classy minimalist"
 ---
 
-Rosé Pine ist ein 2020 veröffentlichtes Farbschema mit dem Anspruch, wie eine „gemütliche Waldhütte mit Soho-Vibe" zu wirken. Die Palette kombiniert dunkle, leicht violette Basis-Töne mit gedeckten, fast wollig wirkenden Akzenten.
+Rosé Pine ist ein 2020 veröffentlichtes Farbschema mit dem Anspruch, wie eine "gemütliche Waldhütte mit Soho-Vibe" zu wirken. Die Palette kombiniert dunkle, leicht violette Basis-Töne mit gedeckten, fast wollig wirkenden Akzenten.
 
 ## Varianten
 

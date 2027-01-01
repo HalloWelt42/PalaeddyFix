@@ -8,7 +8,7 @@ Material Design wurde 2014 von Google als übergreifende Designsprache für sein
 
 ## Shade-System
 
-- **50-400**: aufsteigend dunkler, aber weiterhin hell -- ideal für Hintergründe und hellere Akzente.
+- **50-400**: aufsteigend dunkler, aber weiterhin hell - ideal für Hintergründe und hellere Akzente.
 - **500**: "Hauptton" der jeweiligen Farbe.
 - **600-900**: dunkler, für Kontraste und Text.
 - **A-Varianten**: stark gesättigt, für hervorgehobene Akzente.

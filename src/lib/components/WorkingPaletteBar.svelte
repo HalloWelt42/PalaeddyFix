@@ -96,7 +96,7 @@
           onclick={() => void copyHexList()}
         >
           <Icon name={copied ? "check" : "copy"} size={11} />
-          {copied ? "Kopiert" : "Kopieren"}
+          <span class="txt">{copied ? "Kopiert" : "Kopieren"}</span>
         </button>
         <button
           type="button"
@@ -104,7 +104,7 @@
           title="Als palette.txt herunterladen"
           onclick={downloadPalette}
         >
-          <Icon name="download" size={11} /> Download
+          <Icon name="download" size={11} /> <span class="txt">Download</span>
         </button>
         <button
           type="button"
@@ -112,7 +112,7 @@
           title="Als eigene Palette speichern"
           onclick={() => (saveOpen = true)}
         >
-          <Icon name="star" size={11} /> Speichern
+          <Icon name="star" size={11} /> <span class="txt">Speichern</span>
         </button>
         <button
           type="button"
@@ -120,7 +120,7 @@
           title="Arbeitspalette leeren"
           onclick={() => palettes.workingClear()}
         >
-          <Icon name="trash" size={11} /> Leeren
+          <Icon name="trash" size={11} /> <span class="txt">Leeren</span>
         </button>
       </div>
     {/if}
@@ -129,7 +129,7 @@
   <div class="swatches">
     {#if palettes.working.length === 0}
       <p class="hint">
-        Leer -- im Zonal-Tab auf <b>Arbeitspalette</b> klicken, um Zonenfarben
+        Leer - im Zonal-Tab auf <b>Arbeitspalette</b> klicken, um Zonenfarben
         zu sammeln. Mehrere Durchgänge möglich.
       </p>
     {:else}
@@ -141,7 +141,7 @@
           class:dragging={dragIndex === i}
           class:drag-over={dragOverIndex === i && dragIndex !== i}
           style="background: {hex};"
-          title="{hex} – Klick entfernt, Ziehen sortiert"
+          title="{hex} - Klick entfernt, Ziehen sortiert"
           onclick={() => palettes.workingRemoveAt(i)}
           aria-label="Farbe {hex} aus Arbeitspalette entfernen"
           draggable="true"
@@ -276,5 +276,22 @@
     font-size: 11px;
     color: var(--text-mute);
     margin: 0;
+  }
+
+  /* Nur Symbole, damit dem Bild die Höhe bleibt */
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .wpal {
+      padding: 5px 8px;
+    }
+    .txt {
+      display: none;
+    }
+    .btn {
+      padding: 7px 11px;
+    }
+    .swatches {
+      max-height: 42px;
+      overflow: auto;
+    }
   }
 </style>

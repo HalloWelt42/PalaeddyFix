@@ -90,4 +90,20 @@
     overflow: auto;
     padding: 14px;
   }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .head {
+      height: 34px;
+      padding: 0 4px 0 10px;
+    }
+    .body {
+      padding: 10px;
+    }
+  }
+  @media (max-width: 900px) and (orientation: portrait) {
+    .panel {
+      border-left: 0;
+      border-top: 1px solid var(--border);
+    }
+  }
 </style>

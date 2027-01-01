@@ -2,7 +2,7 @@
 
 ### 👉 [Live-Demo: hallowelt42.github.io/PalaeddyFix](https://hallowelt42.github.io/PalaeddyFix/)
 
-Ein Farbanalyse- und Paletten-Werkzeug für Bilder -- läuft komplett im Browser, ohne Upload, ohne Backend, ohne Tracker.
+Ein Farbanalyse- und Paletten-Werkzeug für Bilder - läuft komplett im Browser, ohne Upload, ohne Backend, ohne Tracker.
 
 ![Bildschirmfoto 2026-04-21 um 09.59.41.png](docs/Bildschirmfoto%202026-04-21%20um%2009.59.41.png)
 
@@ -20,12 +20,12 @@ PaläddyFix nimmt ein Bild, zerlegt es in Farben, vergleicht es mit bekannten Pa
 - Metadaten-Parser (Bittiefe, Kanäle, DPI, Farbprofil, EXIF-Kamera) direkt beim Import
 
 ### Analyse
-- **Häufigste Farben** per median-cut, 2--256 Slots
+- **Häufigste Farben** per median-cut, 2 bis 256 Slots
 - **Seltenste Farben** als zweite Passung, um Ausreißer sichtbar zu machen
 - **Kontrastreich** per Farthest-Point-Sampling über Delta E CIE2000
-- **Zonal** -- Bild in N×N-Raster, pro Zelle Durchschnittsfarbe, zeigt räumliche Verteilung
+- **Zonal** - Bild in N×N-Raster, pro Zelle Durchschnittsfarbe, zeigt räumliche Verteilung
 - Sortierung nach Anteil, Helligkeit, Farbton oder Sättigung
-- **Rechteck-Werkzeug** im Viewer -- jede Analyse lässt sich auf einen gewählten Bildausschnitt beschränken
+- **Rechteck-Werkzeug** im Viewer - jede Analyse lässt sich auf einen gewählten Bildausschnitt beschränken
 - Kontrast-Matrix nach WCAG 2.1 mit AA/AAA-Bewertung pro Farbpaar
 
 ### Farb-Picker mit Ziellupe
@@ -36,13 +36,13 @@ PaläddyFix nimmt ein Bild, zerlegt es in Farben, vergleicht es mit bekannten Pa
 ### Paletten
 - 16 eingebaute Design-Paletten (Solarized, Dracula, Nord, Gruvbox, Monokai, One Dark, Tokyo Night, Rosé Pine, Catppuccin, Tailwind, Material Design, ANSI-16, Web-Safe, CSS Named Colors)
 - Eigene Paletten speichern, umbenennen, pinnen, einzelne Farben löschen
-- **Arbeitspalette** -- kumulatives Sammeln aus Zonal-Regionen, per Drag sortierbar
+- **Arbeitspalette** - kumulatives Sammeln aus Zonal-Regionen, per Drag sortierbar
 - Paletten einklappen zum Vergleichen
 - Stern-Marker aktiviert Paletten für Matcher und Snap-Tool
 
 ### Werkzeuge
-- **Paletten-Matcher** -- welche Palette liegt am nächsten an den Bildfarben? (Delta E CIE2000)
-- **Snap-to-Palette** -- Bild auf eine Zielpalette reduzieren, mit Floyd-Steinberg, Atkinson oder Bayer-Dithering
+- **Paletten-Matcher** - welche Palette liegt am nächsten an den Bildfarben? (Delta E CIE2000)
+- **Snap-to-Palette** - Bild auf eine Zielpalette reduzieren, mit Floyd-Steinberg, Atkinson oder Bayer-Dithering
 - **Kontrastmatrix** als eigene Vollansicht
 
 ### Export
@@ -53,7 +53,7 @@ Quelle wählbar: Analyse (Häufigste/Seltenste), Arbeitspalette oder eine der ei
 - Native: Swift (`UIColor`/SwiftUI), Kotlin (Compose), Dart (Flutter), Python
 - Werkzeuge: GIMP Palette (`.gpl`), SVG Swatches
 
-Der Code-Block zeigt links neben jeder Zeile die erkannte Farbe als kleinen Gutter-Kasten -- wie in modernen Editoren. Alpha-Werte werden je nach Format korrekt abgebildet (rgba, 8-stelliger Hex, Opacity, `0xAARRGGBB`, etc.).
+Der Code-Block zeigt links neben jeder Zeile die erkannte Farbe als kleinen Gutter-Kasten - wie in modernen Editoren. Alpha-Werte werden je nach Format korrekt abgebildet (rgba, 8-stelliger Hex, Opacity, `0xAARRGGBB`, etc.).
 
 ### Info-Lexikon
 - Eigene Artikel zu Fachbegriffen und allen eingebauten Paletten
@@ -123,9 +123,9 @@ version.json            aktuelle Version
 
 ## Tastaturkürzel
 
-- `⌘ V` / `Ctrl V` -- Bild aus der Zwischenablage einfügen
-- `⌘ O` / `Ctrl O` -- Dateiauswahl-Dialog öffnen
-- `Esc` -- aktuelles Overlay schließen
+- `⌘ V` / `Ctrl V` - Bild aus der Zwischenablage einfügen
+- `⌘ O` / `Ctrl O` - Dateiauswahl-Dialog öffnen
+- `Esc` - aktuelles Overlay schließen
 - Im Lexikon: `↵` springt zum nächsten Treffer, `⇧ ↵` zum vorherigen
 
 ## Lizenz

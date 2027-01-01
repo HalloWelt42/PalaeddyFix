@@ -73,10 +73,23 @@
     }
   }
 
+  let analysisRun = 0;
+  let countedImage: string | null = null;
+
   $effect(() => {
     const id = selection.id;
     const region = selection.region;
+    // beides ändert das Ergebnis, also neu rechnen
+    void settings.state.alpha;
+    void settings.state.downscaleTo;
     untrack(() => {
+      const run = ++analysisRun;
+      const outdated = (): boolean => run !== analysisRun;
+      // die Voreinstellung gilt beim Öffnen, danach zählt der Regler
+      if (id !== countedImage) {
+        countedImage = id;
+        analysis.setColorCount(settings.state.defaultColorCount);
+      }
       if (!id) {
         analysis.clear();
         return;
@@ -84,14 +97,18 @@
       void (async () => {
         if (region) {
           await analysis.analyze(id, region);
+          if (outdated()) return;
           await analysis.analyzeRare(id, region);
           return;
         }
         const hadFreq = await analysis.loadCached(id);
+        if (outdated()) return;
         if (!hadFreq) {
           await analysis.analyze(id);
+          if (outdated()) return;
         }
         const hadRare = await analysis.loadRareCached(id);
+        if (outdated()) return;
         if (!hadRare) {
           await analysis.analyzeRare(id);
         }
@@ -131,7 +148,7 @@
 
 <div class="app">
   <Header onOpenDonation={() => (donationOpen = true)} />
-  <div class="content" class:panel-closed={!ui.panelOpen}>
+  <div class="content" class:panel-closed={!ui.panelOpen} class:has-image={!!selection.id}>
     <RailLeft />
     <Main />
     {#if ui.panelOpen}
@@ -157,8 +174,10 @@
 <style>
   .app {
     height: 100vh;
+    height: 100dvh;
     background: var(--bg);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: var(--h-header) 1fr var(--h-footer);
     overflow: hidden;
   }
@@ -176,5 +195,29 @@
       var(--w-rail)
       1fr
       var(--w-rail);
+  }
+
+  /* Hochkant: Ansichten, Bild, Werkzeug und Werkzeugwahl untereinander */
+  @media (max-width: 900px) and (orientation: portrait) {
+    .content,
+    .content.panel-closed {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--w-rail) minmax(0, 1fr) fit-content(50%) var(--w-rail);
+    }
+    /* mit Bild feste Höhe, damit es beim Wechsel der Reiter nicht springt */
+    .content.has-image {
+      grid-template-rows: var(--w-rail) minmax(0, 1fr) 50% var(--w-rail);
+    }
+    .content.panel-closed {
+      grid-template-rows: var(--w-rail) minmax(0, 1fr) var(--w-rail);
+    }
+  }
+  @media (max-width: 960px) and (orientation: landscape) {
+    .content {
+      grid-template-columns: var(--w-rail) minmax(0, 1fr) minmax(0, 1fr) var(--w-rail);
+    }
+    .content.panel-closed {
+      grid-template-columns: var(--w-rail) minmax(0, 1fr) var(--w-rail);
+    }
   }
 </style>

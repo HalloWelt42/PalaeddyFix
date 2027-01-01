@@ -4,7 +4,7 @@ subtitle: Wie hell eine Farbe für das Auge wirkt
 wikipedia: https://de.wikipedia.org/wiki/Luminanz
 ---
 
-Die **relative Luminanz** gibt an, wie hell eine Farbe für das menschliche Auge wirkt -- auf einer Skala von 0 (reines Schwarz) bis 1 (reines Weiß).
+Die **relative Luminanz** gibt an, wie hell eine Farbe für das menschliche Auge wirkt - auf einer Skala von 0 (reines Schwarz) bis 1 (reines Weiß).
 
 ## Berechnung
 
@@ -18,4 +18,4 @@ Grün trägt am meisten bei, weil das Auge in diesem Bereich am empfindlichsten 
 
 ## Warum es wichtig ist
 
-Zwei Farben mit ähnlichen RGB-Werten können sehr unterschiedliche Luminanz haben. Ein knalliges Gelb wirkt fast weiß, ein sattes Violett fast schwarz -- obwohl beide "reine" Farben sind. Für Lesbarkeit zählt der Luminanzunterschied, nicht der Farbton.
+Zwei Farben mit ähnlichen RGB-Werten können sehr unterschiedliche Luminanz haben. Ein knalliges Gelb wirkt fast weiß, ein sattes Violett fast schwarz - obwohl beide "reine" Farben sind. Für Lesbarkeit zählt der Luminanzunterschied, nicht der Farbton.

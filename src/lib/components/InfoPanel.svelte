@@ -120,12 +120,12 @@
 
   const panelStyle = $derived.by(() => {
     if (info.maximized) {
-      return `left: 24px; top: 24px; width: calc(100vw - 48px); height: calc(100vh - 48px);`;
+      return `--x: 24px; --y: 24px; --w: calc(100vw - 48px); --h: calc(100vh - 48px);`;
     }
     if (info.minimized) {
-      return `left: ${info.x}px; top: ${info.y}px; width: ${info.width}px; height: 44px;`;
+      return `--x: ${info.x}px; --y: ${info.y}px; --w: ${info.width}px; --h: 44px;`;
     }
-    return `left: ${info.x}px; top: ${info.y}px; width: ${info.width}px; height: ${info.height}px;`;
+    return `--x: ${info.x}px; --y: ${info.y}px; --w: ${info.width}px; --h: ${info.height}px;`;
   });
 </script>
 
@@ -233,6 +233,10 @@
 <style>
   .floating {
     position: fixed;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
     background: var(--surface);
     border: 1px solid var(--info-line);
     display: grid;
@@ -481,5 +485,29 @@
         transparent 80%
       );
     touch-action: none;
+  }
+
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .floating {
+      left: 8px;
+      right: 8px;
+      top: auto;
+      bottom: 8px;
+      width: auto;
+      height: min(70dvh, var(--h));
+    }
+    .floating.minimized {
+      height: 44px;
+    }
+    .floating.maximized {
+      top: 8px;
+      height: auto;
+    }
+    .drag-head {
+      cursor: default;
+    }
+    .resize {
+      display: none;
+    }
   }
 </style>

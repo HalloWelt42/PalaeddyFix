@@ -4,7 +4,7 @@ subtitle: CSS Named Colors und websichere 216-Palette
 wikipedia: https://de.wikipedia.org/wiki/Webfarbe
 ---
 
-Der Begriff „Webfarbe" umfasst zwei historisch gewachsene Paletten-Systeme:
+Der Begriff "Webfarbe" umfasst zwei historisch gewachsene Paletten-Systeme:
 
 ## CSS Named Colors
 
@@ -14,11 +14,11 @@ Der Begriff „Webfarbe" umfasst zwei historisch gewachsene Paletten-Systeme:
 
 ## Websichere Paletten (216-Farben)
 
-Die 216 Farben, die sich aus allen Kombinationen von `00`, `33`, `66`, `99`, `cc`, `ff` pro Kanal ergeben. Ursprünglich als „Netscape Color Cube" bekannt: auf Monitoren mit 256 gleichzeitig darstellbaren Farben konnten diese 216 ohne Dithering angezeigt werden.
+Die 216 Farben, die sich aus allen Kombinationen von `00`, `33`, `66`, `99`, `cc`, `ff` pro Kanal ergeben. Ursprünglich als "Netscape Color Cube" bekannt: auf Monitoren mit 256 gleichzeitig darstellbaren Farben konnten diese 216 ohne Dithering angezeigt werden.
 
 ## Historischer Kontext
 
-Die Web-Safe-Palette hat heute kaum mehr praktische Bedeutung -- alle modernen Displays können Millionen Farben. Sie ist aber ein schöner Baukasten für Retro-Designs, Pixel-Art und systematische Test-Paletten.
+Die Web-Safe-Palette hat heute kaum mehr praktische Bedeutung - alle modernen Displays können Millionen Farben. Sie ist aber ein schöner Baukasten für Retro-Designs, Pixel-Art und systematische Test-Paletten.
 
 ## Typischer Einsatz
 

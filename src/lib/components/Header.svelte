@@ -185,11 +185,8 @@
     background: var(--surface-2);
   }
 
-  /* Telefon: der Kopf bleibt im Fenster, auch wenn der Arbeitsbereich darunter breiter ist */
   @media (max-width: 640px) {
     .header {
-      width: 100vw;
-      box-sizing: border-box;
       padding: 0 8px;
     }
     .logo {
@@ -209,5 +206,11 @@
     30% { transform: scale(1); }
     45% { transform: scale(1.1); }
     60% { transform: scale(1); }
+  }
+
+  @media (max-width: 960px) and (orientation: landscape) {
+    .logo-name {
+      font-size: 24px;
+    }
   }
 </style>

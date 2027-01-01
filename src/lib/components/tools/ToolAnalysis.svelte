@@ -11,7 +11,15 @@
   import { gallery } from "../../stores/gallery.svelte";
   import { palettes } from "../../stores/palettes.svelte";
   import { picker } from "../../stores/picker.svelte";
-  import { formatColor, isLight } from "../../analysis/convert";
+  import { ui } from "../../stores/ui.svelte";
+  import { formatColor, formatColorA, isLight } from "../../analysis/convert";
+  import type { RGB } from "../../analysis/convert";
+
+  function fmt(rgb: RGB, alpha: number | undefined): string {
+    return settings.state.copyWithAlpha
+      ? formatColorA(rgb, alpha ?? 255, settings.state.copyFormat)
+      : formatColor(rgb, settings.state.copyFormat);
+  }
   import { pickDistinctColors } from "../../analysis/distinct";
   import { sortColors, SORT_OPTIONS, type SortMode } from "../../analysis/sort";
   import { computeZones, type Zone } from "../../analysis/zonal";
@@ -25,6 +33,7 @@
 
   $effect(() => {
     picker.setActive(activeTab === "einzel");
+    return () => picker.setActive(false);
   });
   let distinctCount = $state<number>(8);
   let sortMode = $state<SortMode>("count");
@@ -37,6 +46,7 @@
     const id = selection.id;
     const grid = zonalGrid;
     const region = selection.region;
+    const alpha = settings.state.alpha;
     if (!id) {
       zones = [];
       zonalImageId = null;
@@ -47,7 +57,7 @@
       try {
         const img = await getImage(id);
         if (!img) return;
-        const result = await computeZones(img.blob, grid, region);
+        const result = await computeZones(img.blob, grid, region, alpha);
         zones = result;
         zonalImageId = id;
       } catch {
@@ -59,11 +69,24 @@
   });
 
   const zonalPalette = $derived<PaletteColor[]>(
-    zones.map((z) => ({
-      rgb: z.rgb,
-      hex: rgbToHex(z.rgb),
+    zones.map((z) => {
+      const pc: PaletteColor = {
+        rgb: z.rgb,
+        hex: rgbToHex(z.rgb),
+        count: 1,
+        percent: 100 / Math.max(1, zones.length),
+      };
+      if (z.alpha < 255) pc.alpha = z.alpha;
+      return pc;
+    }),
+  );
+
+  const einzelPalette = $derived<PaletteColor[]>(
+    palettes.working.map((rgb) => ({
+      rgb,
+      hex: rgbToHex(rgb),
       count: 1,
-      percent: 100 / Math.max(1, zones.length),
+      percent: 100 / palettes.working.length,
     })),
   );
 
@@ -119,7 +142,7 @@
   }
 
   async function copyColor(c: PaletteColor): Promise<void> {
-    const val = formatColor(c.rgb, settings.state.copyFormat);
+    const val = fmt(c.rgb, c.alpha);
     try {
       await navigator.clipboard.writeText(val);
     } catch {
@@ -215,7 +238,7 @@
   <div class="empty">
     <Icon name="droplet" size={32} />
     <p>Kein Bild ausgewählt.</p>
-    <p class="sub">Lege ein Bild in die linke Fläche, um Farben zu analysieren.</p>
+    <p class="sub">Lege ein Bild ab, um Farben zu analysieren.</p>
   </div>
 {:else}
   <div class="tabs">
@@ -279,13 +302,13 @@
       <div class="status-bar" class:on={picker.active}>
         <span class="status-label">
           {#if !picker.active}
-            Aktiviere den Einzel-Tab -- klicke dann Pixel im Bild
+            Aktiviere den Einzel-Tab - klicke dann Pixel im Bild
           {:else if picker.lastDuplicate}
             {picker.lastDuplicate} ist bereits in der Palette
           {:else if picker.deleteMode}
             Löschmodus: Klick auf Swatch entfernt ihn
           {:else}
-            Bereit -- klicke Farben im Bild zum Sammeln
+            Bereit - klicke Farben im Bild zum Sammeln
           {/if}
         </span>
       </div>
@@ -311,6 +334,24 @@
           >
             Leeren
           </button>
+          {#if palettes.working.length > 0}
+            <button
+              type="button"
+              class="save"
+              title="Als eigene Palette speichern"
+              onclick={() => saveAsPalette("manual", einzelPalette)}
+            >
+              <Icon name="star" size={11} /> Speichern
+            </button>
+            <button
+              type="button"
+              class="save"
+              title="Gesammelte Farben exportieren"
+              onclick={() => ui.openExport("working")}
+            >
+              <Icon name="download" size={11} /> Export
+            </button>
+          {/if}
         </div>
       </div>
 
@@ -335,7 +376,7 @@
                 <span class="swatch"></span>
                 <span class="vals">
                   <span class="hex">{hex}</span>
-                  <span class="fmt">{formatColor(rgb, settings.state.copyFormat)}</span>
+                  <span class="fmt">{fmt(rgb, undefined)}</span>
                 </span>
                 <span class="rank">#{i + 1}</span>
               </button>
@@ -365,7 +406,7 @@
 
       <p class="hint-inline">
         <InfoLink topic="zonal">Zonale Analyse</InfoLink>: Bild in {zonalGrid}×{zonalGrid}
-        Zellen geteilt, pro Zelle der Farbdurchschnitt -- zeigt räumliche
+        Zellen geteilt, pro Zelle der Farbdurchschnitt - zeigt räumliche
         Verteilung der Farben.
         {#if selection.region}
           Aktuell auf Bereich {selection.region.w}×{selection.region.h} beschränkt.
@@ -413,7 +454,7 @@
             <button
               type="button"
               class="save"
-              title="Zu Arbeitspalette hinzufügen (kummulierend)"
+              title="Zu Arbeitspalette hinzufügen (kumulierend)"
               onclick={() => {
                 for (const c of zonalDedup) palettes.workingAdd(c.rgb);
                 showFlash(`${zonalDedup.length} Farben zur Arbeitspalette`);
@@ -478,6 +519,13 @@
               value={settings.state.copyFormat}
               onchange={onFormatChange}
             />
+            <button
+              type="button"
+              class="alpha-toggle"
+              class:on={settings.state.copyWithAlpha}
+              title={settings.state.copyWithAlpha ? "Alpha im Format: an" : "Alpha im Format: aus"}
+              onclick={() => settings.setCopyWithAlpha(!settings.state.copyWithAlpha)}
+            >α</button>
           </div>
         </div>
         <ul class="colors">
@@ -495,7 +543,7 @@
                 <span class="swatch"></span>
                 <span class="vals">
                   <span class="hex">{c.hex}</span>
-                  <span class="fmt">{formatColor(c.rgb, settings.state.copyFormat)}</span>
+                  <span class="fmt">{fmt(c.rgb, c.alpha)}</span>
                 </span>
                 <span class="rank">#{i + 1}</span>
               </button>
@@ -506,7 +554,7 @@
         <div class="hint">
           Wählt per
           <InfoLink topic="cie2000">Delta E (CIE2000)</InfoLink>
-          eine Teilmenge, die sich perzeptiv maximal voneinander unterscheidet --
+          eine Teilmenge, die sich perzeptiv maximal voneinander unterscheidet -
           nützlich für Labels, Diagramme oder Kategorien.
         </div>
       {/if}
@@ -531,7 +579,7 @@
         <span class="status-progress" style="width: {analysis.running ? analysis.progress * 100 : 0}%"></span>
         <span class="status-label">
           {#if selection.region}
-            Bereich {selection.region.w}×{selection.region.h} --
+            Bereich {selection.region.w}×{selection.region.h} -
             {#if analysis.running}läuft {Math.round(analysis.progress * 100)} %{:else}aktuell{/if}
           {:else if analysis.running}
             Analyse läuft {Math.round(analysis.progress * 100)} %
@@ -563,6 +611,13 @@
               value={settings.state.copyFormat}
               onchange={onFormatChange}
             />
+            <button
+              type="button"
+              class="alpha-toggle"
+              class:on={settings.state.copyWithAlpha}
+              title={settings.state.copyWithAlpha ? "Alpha im Format: an" : "Alpha im Format: aus"}
+              onclick={() => settings.setCopyWithAlpha(!settings.state.copyWithAlpha)}
+            >α</button>
           </div>
         </div>
         <ul class="colors">
@@ -580,7 +635,7 @@
                 <span class="swatch"></span>
                 <span class="vals">
                   <span class="hex">{c.hex}</span>
-                  <span class="fmt">{formatColor(c.rgb, settings.state.copyFormat)}</span>
+                  <span class="fmt">{fmt(c.rgb, c.alpha)}</span>
                 </span>
                 <span class="pct">{c.percent.toFixed(2)} %</span>
               </button>
@@ -609,7 +664,7 @@
         <span class="status-progress" style="width: {analysis.rareRunning ? analysis.rareProgress * 100 : 0}%"></span>
         <span class="status-label">
           {#if selection.region}
-            Bereich {selection.region.w}×{selection.region.h} --
+            Bereich {selection.region.w}×{selection.region.h} -
             {#if analysis.rareRunning}läuft {Math.round(analysis.rareProgress * 100)} %{:else}aktuell{/if}
           {:else if analysis.rareRunning}
             Analyse läuft {Math.round(analysis.rareProgress * 100)} %
@@ -641,6 +696,13 @@
               value={settings.state.copyFormat}
               onchange={onFormatChange}
             />
+            <button
+              type="button"
+              class="alpha-toggle"
+              class:on={settings.state.copyWithAlpha}
+              title={settings.state.copyWithAlpha ? "Alpha im Format: an" : "Alpha im Format: aus"}
+              onclick={() => settings.setCopyWithAlpha(!settings.state.copyWithAlpha)}
+            >α</button>
           </div>
         </div>
         <ul class="colors">
@@ -658,7 +720,7 @@
                 <span class="swatch"></span>
                 <span class="vals">
                   <span class="hex">{c.hex}</span>
-                  <span class="fmt">{formatColor(c.rgb, settings.state.copyFormat)}</span>
+                  <span class="fmt">{fmt(c.rgb, c.alpha)}</span>
                 </span>
                 <span class="pct">{c.percent.toFixed(3)} %</span>
               </button>
@@ -880,6 +942,30 @@
     gap: 6px;
     align-items: center;
   }
+  .alpha-toggle {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--text-dim);
+    font-family: var(--font-button);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: var(--radius-btn);
+    transition: color 0.12s, background 0.12s, border-color 0.12s;
+  }
+  .alpha-toggle:hover {
+    color: var(--text);
+    border-color: var(--text-dim);
+  }
+  .alpha-toggle.on {
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+    color: var(--text);
+  }
   .save {
     display: inline-flex;
     align-items: center;
@@ -941,7 +1027,8 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    max-height: 320px;
+    max-height: calc(100vh - 360px);
+    min-height: 200px;
     overflow: auto;
     border: 1px solid var(--border);
   }
@@ -1017,5 +1104,40 @@
     gap: 6px;
     box-shadow: 0 4px 16px #0008;
     z-index: 20;
+  }
+
+  @media (max-width: 900px) and (orientation: portrait) {
+    .flash {
+      right: 8px;
+      bottom: calc(var(--h-footer) + var(--w-rail) + 8px);
+    }
+  }
+  @media (max-width: 960px) and (orientation: landscape) {
+    .flash {
+      right: calc(var(--w-rail) + 8px);
+      bottom: calc(var(--h-footer) + 8px);
+    }
+  }
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .tabs {
+      grid-template-columns: repeat(5, auto);
+      margin-bottom: 10px;
+    }
+    .tab {
+      padding: 8px 2px;
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+    .tab-panel {
+      gap: 8px;
+    }
+    .actions {
+      flex-wrap: wrap;
+    }
+    /* das Werkzeug rollt als Ganzes, keine Liste im Rollfeld */
+    .colors {
+      max-height: none;
+      min-height: 0;
+    }
   }
 </style>

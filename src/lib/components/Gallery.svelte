@@ -1,7 +1,10 @@
 <script lang="ts">
+  import type { ImageListItem } from "../storage/schema";
   import { gallery } from "../stores/gallery.svelte";
   import { selection } from "../stores/selection.svelte";
   import Icon from "./ui/Icon.svelte";
+
+  const { items }: { items: ImageListItem[] } = $props();
 
   async function handleSelect(id: string): Promise<void> {
     await selection.select(id);
@@ -26,7 +29,7 @@
 </script>
 
 <div class="grid">
-  {#each gallery.items as item (item.id)}
+  {#each items as item (item.id)}
     <div
       role="button"
       tabindex="0"
@@ -158,5 +161,22 @@
   .meta .num {
     flex-shrink: 0;
     opacity: 0.8;
+  }
+
+  /* Ohne Mauszeiger gäbe es Favorit und Löschen sonst nicht zu sehen */
+  @media (hover: none) {
+    .pin,
+    .del {
+      opacity: 1;
+      width: 32px;
+      height: 32px;
+    }
+  }
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .grid {
+      padding: 8px;
+      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
   }
 </style>

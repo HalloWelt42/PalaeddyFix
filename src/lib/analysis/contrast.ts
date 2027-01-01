@@ -32,6 +32,6 @@ export function wcagLabel(level: WcagLevel): string {
     case "AA": return "AA";
     case "AA-Large": return "AA Large";
     case "UI": return "UI";
-    case "Fail": return "—";
+    case "Fail": return "-";
   }
 }

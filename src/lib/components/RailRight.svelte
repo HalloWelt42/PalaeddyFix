@@ -82,4 +82,45 @@
     width: 2px;
     background: var(--accent);
   }
+
+  @media (max-width: 900px) and (orientation: portrait) {
+    .rail {
+      flex-direction: row;
+      padding: 0 8px;
+      border-left: 0;
+      border-top: 1px solid var(--border);
+    }
+    .group {
+      flex-direction: row;
+      gap: 4px;
+    }
+    .rail-btn {
+      width: 44px;
+    }
+    .rail-btn.active::after {
+      inset: auto 8px 0;
+      width: auto;
+      height: 2px;
+    }
+  }
+  @media (max-width: 960px) and (orientation: landscape) {
+    .rail {
+      padding: 4px 0;
+    }
+    .rail-btn {
+      width: 38px;
+      height: 38px;
+    }
+  }
+
+  /* Hochkant füllen die fünf Werkzeuge die Leiste */
+  @media (max-width: 900px) and (orientation: portrait) {
+    .group:first-child {
+      flex: 1;
+      justify-content: space-around;
+    }
+    .group:empty {
+      display: none;
+    }
+  }
 </style>

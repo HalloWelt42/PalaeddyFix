@@ -18,8 +18,8 @@ Ratio = (L_hell + 0.05) / (L_dunkel + 0.05)
 
 ## Skala
 
-- **1 : 1** -- identisch, kein Kontrast
-- **3 : 1** -- Minimum für Großtext und UI
-- **4.5 : 1** -- Minimum für Normaltext (AA)
-- **7 : 1** -- AAA-Stufe
-- **21 : 1** -- maximaler Wert, Schwarz auf Weiß
+- **1 : 1** - identisch, kein Kontrast
+- **3 : 1** - Minimum für Großtext und UI
+- **4.5 : 1** - Minimum für Normaltext (AA)
+- **7 : 1** - AAA-Stufe
+- **21 : 1** - maximaler Wert, Schwarz auf Weiß

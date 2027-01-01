@@ -12,12 +12,12 @@ Gruvbox kommt in zwei gespiegelten Varianten:
 - **Gruvbox Dark**: Dunkelbrauner Hintergrund (`#282828`), warmes Cremeweiß als Text.
 - **Gruvbox Light**: Cremefarbener Hintergrund (`#fbf1c7`), dunkelbraun als Text.
 
-Jede Variante bietet acht Akzentfarben (Rot, Grün, Gelb, Blau, Lila, Aqua, Orange) in je zwei Intensitätsstufen: gedeckt („neutral") und kräftig („bright").
+Jede Variante bietet acht Akzentfarben (Rot, Grün, Gelb, Blau, Lila, Aqua, Orange) in je zwei Intensitätsstufen: gedeckt ("neutral") und kräftig ("bright").
 
 ## Warum bekannt
 
 - Einer der wenigen Dark-Themes mit Retro-/Holzton-Anmutung.
-- Extrem gleichmäßige Helligkeitsabstände -- Code liest sich flüssig ohne Sprünge.
+- Extrem gleichmäßige Helligkeitsabstände - Code liest sich flüssig ohne Sprünge.
 - Community hat Gruvbox für hunderte Editoren, Terminals, Desktop-Umgebungen und sogar Wallpapers portiert.
 
 ## Typischer Einsatz

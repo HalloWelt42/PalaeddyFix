@@ -29,7 +29,15 @@ class AnalysisStore {
     this.rareColorCount = Math.max(8, Math.min(256, Math.round(n)));
   }
 
+  // Nur der jüngste Lauf darf sein Ergebnis zeigen
+  private freqRun = 0;
+  private rareRun = 0;
+
   clear(): void {
+    this.freqRun++;
+    this.rareRun++;
+    this.pendingFreq = null;
+    this.pendingRare = null;
     this.colors = [];
     this.totalPixels = 0;
     this.analyzedWidth = 0;
@@ -47,7 +55,13 @@ class AnalysisStore {
 
   async loadCached(imageId: string): Promise<boolean> {
     this.imageId = imageId;
-    const cached = await getAnalysis(imageId, this.colorCount);
+    this.freqRun++;
+    this.pendingFreq = null;
+    const alpha = settings.state.alpha;
+    const ds = settings.state.downscaleTo;
+    const cached = await getAnalysis(imageId, this.colorCount, alpha, ds);
+    this.analyzedWidth = cached?.width ?? 0;
+    this.analyzedHeight = cached?.height ?? 0;
     if (cached) {
       this.colors = cached.colors;
       this.totalPixels = cached.totalPixels;
@@ -58,7 +72,7 @@ class AnalysisStore {
       this.totalPixels = 0;
       this.cached = false;
     }
-    const rareCache = await getAnalysis(imageId, this.rareColorCount);
+    const rareCache = await getAnalysis(imageId, this.rareColorCount, alpha, ds);
     if (rareCache) {
       this.rareColors = rareCache.colors;
       this.rareCached = true;
@@ -70,7 +84,14 @@ class AnalysisStore {
   }
 
   async loadRareCached(imageId: string): Promise<boolean> {
-    const rareCache = await getAnalysis(imageId, this.rareColorCount);
+    this.rareRun++;
+    this.pendingRare = null;
+    const rareCache = await getAnalysis(
+      imageId,
+      this.rareColorCount,
+      settings.state.alpha,
+      settings.state.downscaleTo,
+    );
     if (rareCache) {
       this.rareColors = rareCache.colors;
       this.rareCached = true;
@@ -85,12 +106,15 @@ class AnalysisStore {
   private pendingRare: { id: string; region?: AnalysisRegion | null } | null = null;
 
   async analyze(imageId: string, region?: AnalysisRegion | null): Promise<void> {
+    const run = ++this.freqRun;
     if (this.running) {
       this.pendingFreq = { id: imageId, region: region ?? null };
       return;
     }
     const img = await getImage(imageId);
     if (!img) return;
+    const colorCount = this.colorCount;
+    const { alpha, downscaleTo } = settings.state;
     this.running = true;
     this.progress = 0;
     this.error = null;
@@ -98,29 +122,33 @@ class AnalysisStore {
     try {
       const outcome: AnalysisOutcome = await runAnalysis({
         blob: img.blob,
-        colorCount: this.colorCount,
-        downscaleTo: settings.state.downscaleTo,
-        alpha: settings.state.alpha,
+        colorCount,
+        downscaleTo,
+        alpha,
         region,
         onProgress: (p) => {
           this.progress = p;
         },
       });
-      this.colors = outcome.colors;
-      this.totalPixels = outcome.totalPixels;
-      this.analyzedWidth = outcome.width;
-      this.analyzedHeight = outcome.height;
-      this.cached = false;
+      if (run === this.freqRun) {
+        this.colors = outcome.colors;
+        this.totalPixels = outcome.totalPixels;
+        this.analyzedWidth = outcome.width;
+        this.analyzedHeight = outcome.height;
+        this.cached = false;
+      }
 
       if (!region) {
         await putAnalysis({
-          key: analysisKey(imageId, this.colorCount),
+          key: analysisKey(imageId, colorCount, alpha, downscaleTo),
           imageId,
-          colorCount: this.colorCount,
+          colorCount,
           algorithm: "median-cut",
-          downscaleTo: settings.state.downscaleTo,
-          alpha: settings.state.alpha,
+          downscaleTo,
+          alpha,
           totalPixels: outcome.totalPixels,
+          width: outcome.width,
+          height: outcome.height,
           colors: outcome.colors,
           createdAt: Date.now(),
         });
@@ -139,6 +167,7 @@ class AnalysisStore {
   }
 
   async analyzeRare(imageId: string, region?: AnalysisRegion | null): Promise<void> {
+    const run = ++this.rareRun;
     if (this.rareRunning) {
       this.pendingRare = { id: imageId, region: region ?? null };
       return;
@@ -146,6 +175,7 @@ class AnalysisStore {
     const img = await getImage(imageId);
     if (!img) return;
     const targetCount = this.rareColorCount;
+    const { alpha, downscaleTo } = settings.state;
     this.rareRunning = true;
     this.rareProgress = 0;
     this.error = null;
@@ -154,28 +184,32 @@ class AnalysisStore {
       const outcome: AnalysisOutcome = await runAnalysis({
         blob: img.blob,
         colorCount: targetCount,
-        downscaleTo: settings.state.downscaleTo,
-        alpha: settings.state.alpha,
+        downscaleTo,
+        alpha,
         region,
         onProgress: (p) => {
           this.rareProgress = p;
         },
       });
-      this.rareColors = outcome.colors;
-      this.totalPixels = outcome.totalPixels;
-      this.analyzedWidth = outcome.width;
-      this.analyzedHeight = outcome.height;
-      this.rareCached = false;
+      if (run === this.rareRun) {
+        this.rareColors = outcome.colors;
+        this.totalPixels = outcome.totalPixels;
+        this.analyzedWidth = outcome.width;
+        this.analyzedHeight = outcome.height;
+        this.rareCached = false;
+      }
 
       if (!region) {
         await putAnalysis({
-          key: analysisKey(imageId, targetCount),
+          key: analysisKey(imageId, targetCount, alpha, downscaleTo),
           imageId,
           colorCount: targetCount,
           algorithm: "median-cut",
-          downscaleTo: settings.state.downscaleTo,
-          alpha: settings.state.alpha,
+          downscaleTo,
+          alpha,
           totalPixels: outcome.totalPixels,
+          width: outcome.width,
+          height: outcome.height,
           colors: outcome.colors,
           createdAt: Date.now(),
         });

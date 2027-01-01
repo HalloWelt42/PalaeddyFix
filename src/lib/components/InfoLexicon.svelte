@@ -12,6 +12,8 @@
   let searchInput = $state<HTMLInputElement | null>(null);
   let articleEl = $state<HTMLElement | null>(null);
   let wikiTextEl = $state<HTMLElement | null>(null);
+  const SMALL_WINDOW =
+    "(max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape)";
   let sidebarOpen = $state<boolean>(
     typeof localStorage !== "undefined" ? localStorage.getItem("lexicon-sidebar") !== "closed" : true,
   );
@@ -329,6 +331,8 @@
 
   function selectTopic(key: string): void {
     info.select(key);
+    // kleine Fenster zeigen Liste oder Artikel, siehe Stil unten
+    if (window.matchMedia(SMALL_WINDOW).matches) sidebarOpen = false;
     queueMicrotask(() => {
       articleEl?.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     });
@@ -1270,5 +1274,37 @@
   .blank .sub {
     font-size: 12px;
     color: var(--text-mute);
+  }
+
+  /* Liste oder Artikel, nebeneinander ist kein Platz */
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+    }
+    .sidebar {
+      border-right: 0;
+    }
+    .body:not(.sidebar-collapsed) .article {
+      display: none;
+    }
+    .head {
+      gap: 6px;
+      padding: 0 8px;
+    }
+    .title {
+      display: none;
+    }
+    .article {
+      padding: 14px 12px 24px;
+    }
+    .article-head {
+      top: -14px;
+      margin-top: -14px;
+      padding-top: 14px;
+    }
+    .wiki-head {
+      flex-wrap: wrap;
+    }
   }
 </style>

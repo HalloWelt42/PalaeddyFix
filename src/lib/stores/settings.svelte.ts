@@ -30,6 +30,10 @@ class SettingsStore {
     this.update({ copyFormat });
   }
 
+  setCopyWithAlpha(copyWithAlpha: boolean): void {
+    this.update({ copyWithAlpha });
+  }
+
   private applyTheme(theme: ThemeMode): void {
     const html = document.documentElement;
     html.setAttribute("data-theme", theme);
