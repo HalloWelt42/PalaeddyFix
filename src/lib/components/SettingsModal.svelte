@@ -10,17 +10,6 @@
   import { selection } from "../stores/selection.svelte";
   import type { ThemeMode, AlphaMode } from "../storage/schema";
 
-  type Props = {
-    onOpenDonation?: () => void;
-  };
-
-  const { onOpenDonation }: Props = $props();
-
-  function thank(): void {
-    close();
-    onOpenDonation?.();
-  }
-
   let confirmClear = $state<boolean>(false);
 
   function close(): void {
@@ -255,9 +244,9 @@
         <section class="about">
           <h3>PaläddyFix {versionData.version}</h3>
           <div class="row">
-            <button type="button" class="btn" onclick={thank}>
-              <span class="heart"><Icon name="heart" size={14} /></span> Danke sagen
-            </button>
+            <div class="label">
+              <div class="name">Weitergeben</div>
+            </div>
             <seiten-teilen></seiten-teilen>
           </div>
           <seiten-fuss></seiten-fuss>
@@ -437,10 +426,6 @@
   .btn:disabled {
     opacity: 0.45;
     cursor: default;
-  }
-  .heart {
-    color: #ef4444;
-    margin-right: 4px;
   }
   .about {
     display: none;

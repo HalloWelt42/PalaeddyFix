@@ -23,7 +23,6 @@
     | "sun"
     | "moon"
     | "desktop"
-    | "heart"
     | "coffee"
     | "images"
     | "matrix"
@@ -54,7 +53,6 @@
     sun: "sun",
     moon: "moon",
     desktop: "desktop",
-    heart: "heart",
     coffee: "mug-saucer",
     images: "images",
     matrix: "table-cells",

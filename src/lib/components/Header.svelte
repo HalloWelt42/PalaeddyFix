@@ -3,12 +3,6 @@
   import { settings } from "../stores/settings.svelte";
   import type { ThemeMode } from "../storage/schema";
 
-  type Props = {
-    onOpenDonation?: () => void;
-  };
-
-  const { onOpenDonation }: Props = $props();
-
   const brand = "PaläddyFix";
   const brandChars: string[] = Array.from(brand);
 
@@ -44,14 +38,6 @@
         <span style="color: {brandColors[i] ?? 'var(--text)'};">{ch}</span>
       {/each}
     </div>
-    <button
-      type="button"
-      class="love-btn"
-      title="Danke sagen"
-      onclick={() => onOpenDonation?.()}
-    >
-      <i class="fa-solid fa-heart" aria-hidden="true"></i>
-    </button>
   </div>
 
   <div class="header-right">
@@ -73,7 +59,7 @@
     <seiten-teilen></seiten-teilen>
   </div>
 
-  <!-- Telefon: Schriftgrad und Darstellung, Teilen und Dank stehen dort in den Einstellungen -->
+  <!-- Telefon: Schriftgrad und Darstellung, Teilen und Fußzeile stehen dort in den Einstellungen -->
   <div class="compact">
     <button type="button" title="Schrift kleiner" disabled={!settings.canScale(-1)} onclick={() => settings.scaleFont(-1)}>A-</button>
     <button type="button" title="Schrift größer" disabled={!settings.canScale(1)} onclick={() => settings.scaleFont(1)}>A+</button>
@@ -124,31 +110,6 @@
     display: inline-block;
   }
 
-  .love-btn {
-    margin-left: 8px;
-    background: transparent;
-    border: 0;
-    padding: 4px 6px;
-    cursor: pointer;
-    color: #ef4444;
-    line-height: 1;
-    border-radius: 4px;
-    transition: filter 0.15s, background 0.15s;
-  }
-  .love-btn :global(i) {
-    font-size: calc(16px * var(--schrift));
-    filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.45));
-    animation: heartbeat 1.6s ease-in-out infinite;
-    will-change: transform;
-    transform: translateZ(0);
-    backface-visibility: hidden;
-  }
-  .love-btn:hover {
-    background: rgba(239, 68, 68, 0.08);
-  }
-  .love-btn:hover :global(i) {
-    filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.75));
-  }
 
   .header-right {
     display: flex;
@@ -212,17 +173,6 @@
     .logo-name {
       font-size: 22px;
     }
-    .love-btn {
-      margin-left: 0;
-    }
-  }
-
-  @keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    15% { transform: scale(1.2); }
-    30% { transform: scale(1); }
-    45% { transform: scale(1.1); }
-    60% { transform: scale(1); }
   }
 
   @media (max-width: 960px) and (orientation: landscape) {
@@ -232,8 +182,7 @@
   }
 
   @media (max-width: 900px) and (orientation: portrait), (max-width: 960px) and (orientation: landscape) {
-    .header-right,
-    .love-btn {
+    .header-right {
       display: none;
     }
     .header {

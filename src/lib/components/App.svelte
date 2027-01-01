@@ -8,7 +8,6 @@
   import Panel from "./Panel.svelte";
   import SettingsModal from "./SettingsModal.svelte";
   import InfoPanel from "./InfoPanel.svelte";
-  import DonationOverlay from "./DonationOverlay.svelte";
   import { gallery } from "../stores/gallery.svelte";
   import { settings } from "../stores/settings.svelte";
   import { info } from "../stores/info.svelte";
@@ -22,7 +21,6 @@
   import { prewarmWikipediaCache } from "../info/wikipedia";
 
   let globalFileInput = $state<HTMLInputElement | null>(null);
-  let donationOpen = $state<boolean>(false);
 
   function openPicker(): void {
     globalFileInput?.click();
@@ -165,7 +163,7 @@
 <svelte:window onkeydown={onKey} />
 
 <div class="app">
-  <Header onOpenDonation={() => (donationOpen = true)} />
+  <Header />
   <div class="content" class:panel-closed={!ui.panelOpen} class:has-image={!!selection.id}>
     <RailLeft />
     <Main />
@@ -175,9 +173,8 @@
     <RailRight />
   </div>
   <Footer />
-  <SettingsModal onOpenDonation={() => (donationOpen = true)} />
+  <SettingsModal />
   <InfoPanel />
-  <DonationOverlay open={donationOpen} onClose={() => (donationOpen = false)} />
 
   <input
     bind:this={globalFileInput}
